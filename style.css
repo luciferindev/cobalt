@@ -237,22 +237,6 @@ nav { margin-top: 18px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 
    FILES (ls -l)
    ========================= */
 
-.file-grid { background: var(--panel); border: 1px solid var(--line); padding: 4px 14px; }
-.file-entry {
-    display: flex; align-items: baseline; gap: 2ch;
-    padding: 5px 0;
-    border-bottom: 1px dashed var(--line);
-}
-.file-entry:last-child { border-bottom: 0; }
-.file-dot { display: none; }
-.file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); }
-.file-meta-group { display: flex; gap: 2ch; flex: none; }
-.file-meta-item { color: var(--dim); font-size: 12px; white-space: nowrap; }
-.file-get { color: var(--accent); font-size: 13px; }
-.file-get::before { content: "["; color: var(--dim); }
-.file-get::after { content: "]"; color: var(--dim); }
-.file-get:hover { text-decoration: underline; }
-@media (max-width: 600px) { .file-meta-group { display: none; } }
 
 /* =========================
    APPS

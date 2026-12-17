@@ -32,7 +32,6 @@
     <nav aria-label="Sections">
         <button class="nav-tab active" data-tab="games">games</button>
         <button class="nav-tab" data-tab="proxy">browser</button>
-        <button class="nav-tab" data-tab="files">files</button>
         <button class="nav-tab" data-tab="apps">apps</button>
     </nav>
 </header>
@@ -79,20 +78,6 @@
     </div>
   </div>
 
-  <!-- ═══ FILES ═══ -->
-  <div class="section" id="sec-files">
-    <p class="prompt"><span class="host">cobalt</span> :: <span class="path">~/files</span> » ls -l</p>
-    <div class="section-head">
-      <div class="section-label">Downloads</div>
-      <div class="pills">
-        <button class="pill active" data-ffilter="all">All</button>
-        <button class="pill" data-ffilter="tools">Tools</button>
-        <button class="pill" data-ffilter="games">Games</button>
-        <button class="pill" data-ffilter="media">Media</button>
-      </div>
-    </div>
-    <div class="file-grid" id="fileList"></div>
-  </div>
 
   <!-- ═══ APPS ═══ -->
   <div class="section" id="sec-apps">
@@ -111,21 +96,6 @@
 </div>
 
 <script>
-const FILES = [
-  { name: "Steam Skin Pack", size: "4.2 MB", type: "zip", cat: "tools", date: "Dec 2024" },
-  { name: "Retro Icon Set", size: "1.8 MB", type: "zip", cat: "media", date: "Nov 2024" },
-  { name: "GBA Emulator", size: "2.1 MB", type: "exe", cat: "tools", date: "Dec 2024" },
-  { name: "SNES Emulator", size: "3.5 MB", type: "exe", cat: "tools", date: "Oct 2024" },
-  { name: "Pixel Art Maker", size: "890 KB", type: "exe", cat: "tools", date: "Sep 2024" },
-  { name: "Wallpaper Pack 4K", size: "28 MB", type: "zip", cat: "media", date: "Dec 2024" },
-  { name: "Flash Game Archive", size: "156 MB", type: "zip", cat: "games", date: "Nov 2024" },
-  { name: "Minecraft Mods Pack", size: "12 MB", type: "zip", cat: "games", date: "Dec 2024" },
-  { name: "Discord Bot Template", size: "340 KB", type: "zip", cat: "tools", date: "Oct 2024" },
-  { name: "Cheat Sheet PDF", size: "1.2 MB", type: "doc", cat: "media", date: "Aug 2024" },
-  { name: "OST Collection", size: "89 MB", type: "zip", cat: "media", date: "Nov 2024" },
-  { name: "Save File Manager", size: "1.6 MB", type: "exe", cat: "tools", date: "Jul 2024" },
-];
-
 const APPS = [
   { name: "Calculator", icon: "\u{1F522}", desc: "Scientific calculator with history", accent: "var(--accent-soft)" },
   { name: "Notepad", icon: "\u{1F4DD}", desc: "Quick text editor with save support", accent: "var(--purple-soft)" },
@@ -134,23 +104,6 @@ const APPS = [
   { name: "Whiteboard", icon: "\u{1F58C}\uFE0F", desc: "Draw and sketch freely", accent: "rgba(52,211,153,0.08)" },
   { name: "Password Gen", icon: "\u{1F510}", desc: "Generate strong passwords", accent: "rgba(99,102,241,0.08)" },
 ];
-
-function renderFiles(filter = 'all') {
-  const list = document.getElementById('fileList');
-  const filtered = FILES.filter(f => filter === 'all' || f.cat === filter);
-  list.innerHTML = filtered.map(f => `
-    <div class="file-entry">
-      <div class="file-dot ${f.type}"></div>
-      <div class="file-name">${f.name}</div>
-      <div class="file-meta-group">
-        <span class="file-meta-item">${f.size}</span>
-        <span class="file-meta-item">${f.type.toUpperCase()}</span>
-        <span class="file-meta-item">${f.date}</span>
-      </div>
-      <button class="file-get">Get</button>
-    </div>
-  `).join('');
-}
 
 function renderApps() {
   const grid = document.getElementById('appGrid');
@@ -173,14 +126,6 @@ function switchTab(tab) {
 
 document.querySelectorAll('.nav-tab').forEach(btn => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-});
-
-document.querySelectorAll('[data-ffilter]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-ffilter]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderFiles(btn.dataset.ffilter);
-  });
 });
 
 // GUST proxy
@@ -211,7 +156,6 @@ document.getElementById('proxyReload').addEventListener('click', () => {
   f.src = f.src;
 });
 
-renderFiles();
 renderApps();
 
 </script>
