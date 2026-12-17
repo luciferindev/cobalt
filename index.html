@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -140,10 +140,11 @@ document.getElementById('proxyReload').addEventListener('click', () => {
 </script>
 
 <!-- Cobalt game library -->
-<script src="games.js"></script>
-<script src="search.js"></script>
-<script src="favorites.js"></script>
-<script src="apps.js"></script>
+<script src="games.js?v=3"></script>
+<script src="search.js?v=3"></script>
+<script src="launch.js?v=3"></script>
+<script src="favorites.js?v=3"></script>
+<script src="apps.js?v=3"></script>
 <script>
 (function(){
   if (typeof GAMES === 'undefined') return;
@@ -152,10 +153,10 @@ document.getElementById('proxyReload').addEventListener('click', () => {
     e.preventDefault(); e.stopPropagation();
     var g = GAMES[Math.floor(Math.random()*GAMES.length)];
     if (window.cobaltPlayed) window.cobaltPlayed(g.url);
-    window.open(g.url, '_blank');
+    window.cobaltLaunch ? window.cobaltLaunch(g.url, g.name) : window.open(g.url, '_blank');
   });
 })();
 </script>
-<script src="fx.js"></script>
+<script src="fx.js?v=3"></script>
 </body>
 </html>
