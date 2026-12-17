@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -33,6 +33,7 @@
         <button class="nav-tab active" data-tab="games">games</button>
         <button class="nav-tab" data-tab="proxy">browser</button>
         <button class="nav-tab" data-tab="apps">apps</button>
+        <button class="nav-tab" data-tab="donate">donate</button>
     </nav>
 </header>
 </div>
@@ -89,6 +90,32 @@
   </div>
 
 
+  <!-- ═══ DONATE ═══ -->
+  <div class="section" id="sec-donate">
+    <p class="prompt"><span class="host">cobalt</span> :: <span class="path">~/donate</span> » cat addresses</p>
+    <div class="section-head">
+      <div class="section-label">Support cobalt</div>
+    </div>
+    <p class="note">cobalt is free, with no ads and no tracking. If you want to chip in, these are the wallets. Double-check the first and last few characters after you copy.</p>
+    <div class="don-list">
+      <div class="don-row">
+        <span class="don-coin">SOL</span>
+        <code class="don-addr" title="Solana">7q1u8ZMaVa8ZaEBXKAdXfVh5DTnX9vVLzpShV2PWPPgX</code>
+        <button type="button" class="pill" data-copy="7q1u8ZMaVa8ZaEBXKAdXfVh5DTnX9vVLzpShV2PWPPgX">copy</button>
+      </div>
+      <div class="don-row">
+        <span class="don-coin">BTC</span>
+        <code class="don-addr" title="Bitcoin">bc1q6s55qmxjcdqltmx4w3d90qk8khxq95344hy9sx</code>
+        <button type="button" class="pill" data-copy="bc1q6s55qmxjcdqltmx4w3d90qk8khxq95344hy9sx">copy</button>
+      </div>
+      <div class="don-row">
+        <span class="don-coin">ETH</span>
+        <code class="don-addr" title="Ethereum">0x255000a73F6628FE067Af37e8b7eDb28ec088900</code>
+        <button type="button" class="pill" data-copy="0x255000a73F6628FE067Af37e8b7eDb28ec088900">copy</button>
+      </div>
+    </div>
+  </div>
+
 <footer class="footer">
     <p class="prompt"><span class="host">cobalt</span> :: <span class="path">~</span> » <span class="cursor">_</span></p>
     <p>cobalt · no tracking, no ads</p>
@@ -131,6 +158,19 @@ function exitFS(e) {
     document.removeEventListener('keydown', exitFS);
   }
 }
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const v = b.dataset.copy;
+  try { await navigator.clipboard.writeText(v); }
+  catch (err) {
+    const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); } catch (e2) {}
+    t.remove();
+  }
+  const o = b.textContent; b.textContent = 'copied'; setTimeout(() => { b.textContent = o; }, 900);
+});
+
 document.getElementById('proxyReload').addEventListener('click', () => {
   const f = document.getElementById('gustFrame');
   f.src = f.src;

@@ -393,3 +393,14 @@ button.calc-h:hover { color: var(--accent); }
 /* password generator */
 .pw-out { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); padding: 10px; }
 .pw-out code { flex: 1; color: #fff; font-size: 16px; overflow-wrap: anywhere; min-height: 1.4em; }
+
+/* =========================
+   DONATE
+   ========================= */
+
+.don-list { margin-top: 14px; border: 1px solid var(--line); background: var(--panel); padding: 4px 14px; }
+.don-row { display: flex; align-items: center; gap: 2ch; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.don-row:last-child { border-bottom: 0; }
+.don-coin { flex: none; width: 4ch; color: var(--accent2); }
+.don-addr { flex: 1; min-width: 0; color: var(--fg); overflow-wrap: anywhere; font-size: 13px; }
+@media (max-width: 600px) { .don-row { flex-wrap: wrap; gap: 6px 2ch; } .don-addr { flex-basis: 100%; order: 3; } }
