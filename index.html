@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#7aa2f7">
-<meta name="description" content="cobalt: games, a web proxy and tools. No tracking, no ads.">
+<meta name="description" content="cobalt: games and tools. No tracking, no ads.">
 <title>cobalt</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -25,13 +25,13 @@
     <hr>
     <dl class="fetch">
         <dt>games</dt><dd><span id="fetch-games">0</span> playable, no installs</dd>
-        <dt>proxy</dt><dd>GUST (no service worker)</dd>
+        <dt>browser</dt><dd>GUST (no service worker)</dd>
         <dt>tracking</dt><dd>none</dd>
         <dt>ads</dt><dd>none</dd>
     </dl>
     <nav aria-label="Sections">
         <button class="nav-tab active" data-tab="games">games</button>
-        <button class="nav-tab" data-tab="proxy">proxy</button>
+        <button class="nav-tab" data-tab="proxy">browser</button>
         <button class="nav-tab" data-tab="files">files</button>
         <button class="nav-tab" data-tab="apps">apps</button>
     </nav>
@@ -59,9 +59,9 @@
 
   <!-- ═══ PROXY ═══ -->
   <div class="section" id="sec-proxy">
-    <p class="prompt"><span class="host">cobalt</span> :: <span class="path">~/proxy</span> » gust</p>
+    <p class="prompt"><span class="host">cobalt</span> :: <span class="path">~/browser</span> » gust</p>
     <div class="proxy-top">
-      <div class="section-label">GUST Proxy</div>
+      <div class="section-label">GUST Browser</div>
       <div class="proxy-actions">
         <button class="proxy-btn" id="proxyReload" title="Reload">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
@@ -75,7 +75,7 @@
       <iframe id="gustFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals" allowfullscreen></iframe>
     </div>
     <div class="proxy-credit">
-      powered by <a href="https://github.com/nautilus-os/GUST" target="_blank" rel="noopener">GUST</a> — service-worker-less web proxy
+      powered by <a href="https://github.com/nautilus-os/GUST" target="_blank" rel="noopener">GUST</a> — service-worker-less web tool
     </div>
   </div>
 
