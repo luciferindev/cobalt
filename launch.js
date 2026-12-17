@@ -4,8 +4,11 @@
  * Ctrl/Cmd/Shift/middle-click keep their normal browser behaviour.
  */
 (function cobaltLauncher() {
+  const useBlank = () => !window.cobaltSettings || window.cobaltSettings.get('blank') !== false;
+
   window.cobaltLaunch = function (url, name) {
     const abs = new URL(url, location.href).href;
+    if (!useBlank()) { window.open(abs, '_blank'); return; }
     const w = window.open('about:blank', '_blank');
     if (!w) { location.href = abs; return; } // popup blocked: fall back to this tab
     const d = w.document;
@@ -22,6 +25,7 @@
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if (e.target.closest('.fav')) return;
+    if (!useBlank()) return; // plain link: the card's own target=_blank handles it
     const card = e.target.closest('.game-card');
     if (!card) return;
     e.preventDefault();

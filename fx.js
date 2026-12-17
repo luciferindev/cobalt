@@ -41,6 +41,11 @@
     }
 
     function tick() {
+      if (document.documentElement.classList.contains("no-snow")) {
+        ctx.clearRect(0, 0, w, h);
+        setTimeout(function () { requestAnimationFrame(tick); }, 500); // idle until re-enabled
+        return;
+      }
       ctx.clearRect(0, 0, w, h);
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
