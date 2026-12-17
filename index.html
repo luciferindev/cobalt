@@ -96,26 +96,6 @@
 </div>
 
 <script>
-const APPS = [
-  { name: "Calculator", icon: "\u{1F522}", desc: "Scientific calculator with history", accent: "var(--accent-soft)" },
-  { name: "Notepad", icon: "\u{1F4DD}", desc: "Quick text editor with save support", accent: "var(--purple-soft)" },
-  { name: "Timer", icon: "\u23F1\uFE0F", desc: "Countdown and stopwatch", accent: "rgba(251,113,133,0.08)" },
-  { name: "Color Picker", icon: "\u{1F3A8}", desc: "Pick colors from hex, RGB, or HSL", accent: "rgba(251,191,36,0.08)" },
-  { name: "Whiteboard", icon: "\u{1F58C}\uFE0F", desc: "Draw and sketch freely", accent: "rgba(52,211,153,0.08)" },
-  { name: "Password Gen", icon: "\u{1F510}", desc: "Generate strong passwords", accent: "rgba(99,102,241,0.08)" },
-];
-
-function renderApps() {
-  const grid = document.getElementById('appGrid');
-  grid.innerHTML = APPS.map(a => `
-    <div class="app-tile" style="--tile-accent:${a.accent}">
-      <div class="app-tile-icon">${a.icon}</div>
-      <h3>${a.name}</h3>
-      <p>${a.desc}</p>
-    </div>
-  `).join('');
-}
-
 function switchTab(tab) {
   document.querySelectorAll('.nav-tab').forEach(l => l.classList.remove('active'));
   document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
@@ -156,13 +136,14 @@ document.getElementById('proxyReload').addEventListener('click', () => {
   f.src = f.src;
 });
 
-renderApps();
 
 </script>
 
 <!-- Cobalt game library -->
 <script src="games.js"></script>
 <script src="search.js"></script>
+<script src="favorites.js"></script>
+<script src="apps.js"></script>
 <script>
 (function(){
   if (typeof GAMES === 'undefined') return;
@@ -170,6 +151,7 @@ renderApps();
   document.getElementById('randomGame').addEventListener('click', function(e){
     e.preventDefault(); e.stopPropagation();
     var g = GAMES[Math.floor(Math.random()*GAMES.length)];
+    if (window.cobaltPlayed) window.cobaltPlayed(g.url);
     window.open(g.url, '_blank');
   });
 })();
