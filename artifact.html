@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cobalt</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06090f;
+  --bg-raised: #0c1017;
+  --bg-card: #0f1520;
+  --bg-card-hover: #141c2a;
+  --bg-input: #0a0f18;
+  --border: rgba(255,255,255,0.06);
+  --border-hover: rgba(255,255,255,0.12);
+  --border-active: rgba(34,211,238,0.3);
+  --text: #e8ecf4;
+  --text-secondary: #8892a4;
+  --text-tertiary: #566070;
+  --accent: #22d3ee;
+  --accent-soft: rgba(34,211,238,0.08);
+  --accent-medium: rgba(34,211,238,0.15);
+  --accent-glow: rgba(34,211,238,0.25);
+  --purple: #a78bfa;
+  --purple-soft: rgba(167,139,250,0.1);
+  --green: #34d399;
+  --rose: #fb7185;
+  --amber: #fbbf24;
+  --ff-mono: 'JetBrains Mono', monospace;
+  --ff-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { height: 100%; -webkit-font-smoothing: antialiased; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ff-sans);
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed;
+  top: -20%; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 600px;
+  background: radial-gradient(ellipse, rgba(34,211,238,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════ NAV ═══════════ */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(6, 9, 15, 0.8);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center;
+  height: 52px;
+  padding: 0 24px;
+}
+.nav-logo {
+  font-family: var(--ff-mono);
+  font-weight: 700; font-size: 0.95rem;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+  margin-right: 40px;
+  user-select: none;
+}
+.nav-logo-icon {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-logo-icon svg { width: 14px; height: 14px; }
+.nav-tabs {
+  display: flex;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.nav-tab {
+  font-size: 0.8rem; font-weight: 500;
+  color: var(--text-secondary);
+  padding: 6px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  background: none;
+  font-family: var(--ff-sans);
+  white-space: nowrap;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active {
+  color: var(--text);
+  background: rgba(255,255,255,0.08);
+  box-shadow: var(--shadow-sm);
+}
+@media (max-width: 600px) {
+  .nav-inner { padding: 0 16px; }
+  .nav-logo { margin-right: 16px; font-size: 0.85rem; }
+  .nav-logo span { display: none; }
+  .nav-tab { padding: 6px 12px; font-size: 0.75rem; }
+}
+
+/* ═══════════ HERO ═══════════ */
+.hero {
+  max-width: 1100px; margin: 0 auto;
+  padding: 56px 24px 40px;
+  position: relative; z-index: 1;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.7rem; font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(34,211,238,0.12);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-family: var(--ff-mono);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero-badge .pulse {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.hero h1 {
+  font-family: var(--ff-sans);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.hero h1 .accent {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--purple) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 400;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+/* ═══════════ LAYOUT ═══════════ */
+.container {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 24px 64px;
+  position: relative; z-index: 1;
+}
+.section { display: none; }
+.section.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+}
+.section-label {
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.pill {
+  font-size: 0.72rem; padding: 5px 14px;
+  border-radius: 20px; cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--ff-sans);
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+.pill:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+.pill.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--border-active);
+}
+
+/* ═══════════ GAMES (UGS) ═══════════ */
+.ugs-wrap { display: flex; gap: 0; }
+.ugs-rail {
+  position: sticky; top: 60px; align-self: flex-start;
+  width: 44px; flex-shrink: 0;
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 4px;
+  max-height: calc(100vh - 70px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.ugs-rail::-webkit-scrollbar { display: none; }
+.ugs-letter {
+  width: 36px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-mono);
+  font-size: 11px; font-weight: 600;
+  color: var(--text-tertiary);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: none; background: none;
+}
+.ugs-letter:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ugs-body {
+  flex: 1; min-width: 0;
+  padding-left: 20px;
+}
+.ugs-toolbar {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 28px; flex-wrap: wrap;
+}
+.ugs-search {
+  flex: 1; min-width: 200px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px 9px 36px;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-family: var(--ff-sans);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23566070' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 12px center;
+}
+.ugs-search:focus {
+  border-color: rgba(34,211,238,0.4);
+  box-shadow: 0 0 0 3px rgba(34,211,238,0.08);
+}
+.ugs-search::placeholder { color: var(--text-tertiary); }
+.ugs-ext-links { display: flex; gap: 6px; }
+.ugs-ext-link {
+  font-size: 0.72rem; padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  color: var(--text-secondary); text-decoration: none;
+  font-family: var(--ff-sans);
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+.ugs-ext-link:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+  background: rgba(255,255,255,0.05);
+}
+
+/* ═══════════ GAME CARDS ═══════════ */
+.letter-section { margin-bottom: 36px; padding: 0; max-width: 100%; min-height: auto; }
+.letter-heading {
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--ff-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+.game-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+.game-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.game-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  background: var(--bg-input);
+}
+.game-info {
+  padding: 10px 12px;
+}
+.game-title {
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+}
+@media (max-width: 600px) {
+  .games-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+  .game-info { padding: 8px 10px; }
+  .game-title { font-size: 0.75rem; }
+}
+.game-count {
+  font-family: var(--ff-mono);
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  letter-spacing: 0.5px;
+}
+
+/* ═══════════ PROXY ═══════════ */
+.proxy-top {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.proxy-actions { display: flex; gap: 4px; }
+.proxy-btn {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text-tertiary);
+  transition: all 0.15s ease;
+}
+.proxy-btn:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+  background: rgba(255,255,255,0.06);
+}
+.proxy-viewport {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0d0d0d;
+  height: calc(100vh - 230px);
+  min-height: 420px;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+}
+.proxy-viewport.fullscreen {
+  position: fixed; inset: 0; z-index: 9999;
+  border-radius: 0; height: 100vh; border: none;
+}
+.proxy-viewport iframe {
+  width: 100%; height: 100%; border: none; display: block;
+}
+.proxy-credit {
+  margin-top: 12px;
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  text-align: center;
+  font-family: var(--ff-mono);
+  letter-spacing: 0.3px;
+}
+.proxy-credit a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.15s;
+}
+.proxy-credit a:hover { color: var(--accent); }
+
+/* ═══════════ FILES ═══════════ */
+.file-grid {
+  display: flex; flex-direction: column; gap: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.file-entry {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px;
+  transition: background 0.15s ease;
+  cursor: default;
+}
+.file-entry:hover { background: rgba(255,255,255,0.02); }
+.file-entry + .file-entry { border-top: 1px solid var(--border); }
+.file-dot {
+  width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0;
+}
+.file-dot.zip { background: var(--purple); }
+.file-dot.exe { background: var(--accent); }
+.file-dot.apk { background: var(--green); }
+.file-dot.img { background: var(--rose); }
+.file-dot.doc { background: var(--amber); }
+.file-name {
+  flex: 1; min-width: 0;
+  font-size: 0.85rem; font-weight: 500;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.file-meta-group {
+  display: flex; gap: 16px; align-items: center; flex-shrink: 0;
+}
+.file-meta-item {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  font-family: var(--ff-mono);
+  white-space: nowrap;
+}
+.file-get {
+  font-size: 0.7rem; font-weight: 500;
+  color: var(--text-secondary);
+  background: none;
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--ff-sans);
+  transition: all 0.15s ease;
+}
+.file-get:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+}
+@media (max-width: 600px) {
+  .file-meta-group { display: none; }
+}
+
+/* ═══════════ APPS ═══════════ */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.app-tile {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.app-tile::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 60%, var(--tile-accent, var(--accent-soft)));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.app-tile:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.app-tile:hover::before { opacity: 1; }
+.app-tile-icon {
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+  position: relative;
+}
+.app-tile h3 {
+  font-size: 0.88rem; font-weight: 600;
+  margin-bottom: 4px;
+  position: relative;
+}
+.app-tile p {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  line-height: 1.4;
+  position: relative;
+}
+
+/* ═══════════ FOOTER ═══════════ */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 24px;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  font-family: var(--ff-mono);
+  letter-spacing: 0.5px;
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="switchTab('games')">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#06090f" stroke-width="2.5">
+          <polygon points="6 3 20 12 6 21"/>
+        </svg>
+      </div>
+      <span>Cobalt</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="games">Games</button>
+      <button class="nav-tab" data-tab="proxy">Proxy</button>
+      <button class="nav-tab" data-tab="files">Files</button>
+      <button class="nav-tab" data-tab="apps">Apps</button>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge"><span class="pulse"></span> Open Platform</div>
+  <h1>Your <span class="accent">Cobalt</span> hub.</h1>
+  <p>Games, proxy, files and tools — all in one place, no tracking, no ads.</p>
+</div>
+
+<div class="container">
+
+  <!-- ═══ GAMES ═══ -->
+  <div class="section active" id="sec-games">
+    <div class="section-head">
+      <div class="section-label">Game Library</div>
+    </div>
+    <div class="ugs-wrap">
+      <div class="ugs-rail az-sidebar" id="sidebar"></div>
+      <div class="ugs-body">
+        <div class="ugs-toolbar">
+          <input type="text" class="ugs-search" placeholder="Search games..." id="searchInput">
+          <span id="game-count" class="game-count"></span>
+        </div>
+        <div id="sections-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PROXY ═══ -->
+  <div class="section" id="sec-proxy">
+    <div class="proxy-top">
+      <div class="section-label">GUST Proxy</div>
+      <div class="proxy-actions">
+        <button class="proxy-btn" id="proxyReload" title="Reload">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+        </button>
+        <button class="proxy-btn" id="proxyFullscreen" title="Fullscreen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="proxy-viewport" id="proxyViewport">
+      <iframe id="gustFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals" allowfullscreen></iframe>
+    </div>
+    <div class="proxy-credit">
+      powered by <a href="https://github.com/nautilus-os/GUST" target="_blank" rel="noopener">GUST</a> — service-worker-less web proxy
+    </div>
+  </div>
+
+  <!-- ═══ FILES ═══ -->
+  <div class="section" id="sec-files">
+    <div class="section-head">
+      <div class="section-label">Downloads</div>
+      <div class="pills">
+        <button class="pill active" data-ffilter="all">All</button>
+        <button class="pill" data-ffilter="tools">Tools</button>
+        <button class="pill" data-ffilter="games">Games</button>
+        <button class="pill" data-ffilter="media">Media</button>
+      </div>
+    </div>
+    <div class="file-grid" id="fileList"></div>
+  </div>
+
+  <!-- ═══ APPS ═══ -->
+  <div class="section" id="sec-apps">
+    <div class="section-head">
+      <div class="section-label">Apps & Tools</div>
+    </div>
+    <div class="app-grid" id="appGrid"></div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  Cobalt — no tracking, no ads, no bullshit.
+</footer>
+
+<script>
+const FILES = [
+  { name: "Steam Skin Pack", size: "4.2 MB", type: "zip", cat: "tools", date: "Dec 2024" },
+  { name: "Retro Icon Set", size: "1.8 MB", type: "zip", cat: "media", date: "Nov 2024" },
+  { name: "GBA Emulator", size: "2.1 MB", type: "exe", cat: "tools", date: "Dec 2024" },
+  { name: "SNES Emulator", size: "3.5 MB", type: "exe", cat: "tools", date: "Oct 2024" },
+  { name: "Pixel Art Maker", size: "890 KB", type: "exe", cat: "tools", date: "Sep 2024" },
+  { name: "Wallpaper Pack 4K", size: "28 MB", type: "zip", cat: "media", date: "Dec 2024" },
+  { name: "Flash Game Archive", size: "156 MB", type: "zip", cat: "games", date: "Nov 2024" },
+  { name: "Minecraft Mods Pack", size: "12 MB", type: "zip", cat: "games", date: "Dec 2024" },
+  { name: "Discord Bot Template", size: "340 KB", type: "zip", cat: "tools", date: "Oct 2024" },
+  { name: "Cheat Sheet PDF", size: "1.2 MB", type: "doc", cat: "media", date: "Aug 2024" },
+  { name: "OST Collection", size: "89 MB", type: "zip", cat: "media", date: "Nov 2024" },
+  { name: "Save File Manager", size: "1.6 MB", type: "exe", cat: "tools", date: "Jul 2024" },
+];
+
+const APPS = [
+  { name: "Calculator", icon: "\u{1F522}", desc: "Scientific calculator with history", accent: "var(--accent-soft)" },
+  { name: "Notepad", icon: "\u{1F4DD}", desc: "Quick text editor with save support", accent: "var(--purple-soft)" },
+  { name: "Timer", icon: "\u23F1\uFE0F", desc: "Countdown and stopwatch", accent: "rgba(251,113,133,0.08)" },
+  { name: "Color Picker", icon: "\u{1F3A8}", desc: "Pick colors from hex, RGB, or HSL", accent: "rgba(251,191,36,0.08)" },
+  { name: "Whiteboard", icon: "\u{1F58C}\uFE0F", desc: "Draw and sketch freely", accent: "rgba(52,211,153,0.08)" },
+  { name: "Password Gen", icon: "\u{1F510}", desc: "Generate strong passwords", accent: "rgba(99,102,241,0.08)" },
+];
+
+function renderFiles(filter = 'all') {
+  const list = document.getElementById('fileList');
+  const filtered = FILES.filter(f => filter === 'all' || f.cat === filter);
+  list.innerHTML = filtered.map(f => `
+    <div class="file-entry">
+      <div class="file-dot ${f.type}"></div>
+      <div class="file-name">${f.name}</div>
+      <div class="file-meta-group">
+        <span class="file-meta-item">${f.size}</span>
+        <span class="file-meta-item">${f.type.toUpperCase()}</span>
+        <span class="file-meta-item">${f.date}</span>
+      </div>
+      <button class="file-get">Get</button>
+    </div>
+  `).join('');
+}
+
+function renderApps() {
+  const grid = document.getElementById('appGrid');
+  grid.innerHTML = APPS.map(a => `
+    <div class="app-tile" style="--tile-accent:${a.accent}">
+      <div class="app-tile-icon">${a.icon}</div>
+      <h3>${a.name}</h3>
+      <p>${a.desc}</p>
+    </div>
+  `).join('');
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.nav-tab').forEach(l => l.classList.remove('active'));
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + tab).classList.add('active');
+  if (tab === 'proxy') loadGust();
+}
+
+document.querySelectorAll('.nav-tab').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+document.querySelectorAll('[data-ffilter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-ffilter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderFiles(btn.dataset.ffilter);
+  });
+});
+
+// GUST proxy
+let gustLoaded = false;
+function loadGust() {
+  if (gustLoaded) return;
+  document.getElementById('gustFrame').src = 'GUST.html';
+  gustLoaded = true;
+}
+
+document.getElementById('proxyFullscreen').addEventListener('click', () => {
+  const vp = document.getElementById('proxyViewport');
+  vp.classList.toggle('fullscreen');
+  if (vp.classList.contains('fullscreen')) {
+    document.addEventListener('keydown', exitFS);
+  } else {
+    document.removeEventListener('keydown', exitFS);
+  }
+});
+function exitFS(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('proxyViewport').classList.remove('fullscreen');
+    document.removeEventListener('keydown', exitFS);
+  }
+}
+document.getElementById('proxyReload').addEventListener('click', () => {
+  const f = document.getElementById('gustFrame');
+  f.src = f.src;
+});
+
+renderFiles();
+renderApps();
+
+</script>
+
+<!-- Cobalt game library (inlined) -->
+<script>
+const GAMES = [
+  { name: "Deltarune (fixed)", desc: "A journey continues in the latest chapters of Deltarun, explore new areas and face new challenges with Kris and friends", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/340.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/341.jpg" },
+  { name: "Keep Talking And Nobody Explodes", desc: "A cooperative puzzle game where one player is the bomb and the others are trying to defuse it.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/498.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/498.jpg" },
+  { name: "Table Tennis WorldTour", desc: "A realistic table tennis simulation game.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/497.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/497.jpg" },
+  { name: "8-Ball Pool", desc: "A realistic pool physics game.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/243.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/79.jpg" },
+  { name: "NANA: DS", desc: "The popular NANA series set in a game universe.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/496.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/496.jpg" },
+  { name: "Trees Hate You", desc: "A game where you play as a person and try to avoid the evil trees.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/495.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/495.jpg" },
+  { name: "Kerbal Space Program", desc: "A space simulation game where you build and manage your own space program.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/494.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/494.jpg" },
+  { name: "Superhot Webport", desc: "A fast-paced first-person shooter where time moves only when you move.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/493.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/493.jpg" },
+  { name: "Gangbeasts", desc: "A chaotic multiplayer party game where you play as a beast and battle it out in various arenas.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/492.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/492.jpg" },
+  { name: "Superflight", desc: "A fast-paced platformer where you soar through the skies.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/491.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/491.jpg" },
+  { name: "Geometry Dash Webport", desc: "A rhythm platformer where you jump, fly, and flip your way through dangerous passages and spiky obstacles.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/490.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/417.jpg" },
+  { name: "Horse Magnifier", desc: "A game where you can magnify horses to see them in detail.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/489.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/489.jpg" },
+  { name: "Endacopia (full)", desc: "An atmospheric adventure game with a focus on exploration and storytelling.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/487.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/487.jpg" },
+  { name: "Undertale", desc: "uhhhh yeah undertale", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/478.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/478.png" },
+  { name: "How to Fish", desc: "Learn how to fish in this simple and fun game.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/486.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/486.jpg" },
+  { name: "FNAF: Ultimate Custom Night", desc: "The ultimate FNAF experience with custom nights and new challenges.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/485.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/485.jpg" },
+  { name: "Swords and Sandals 2", desc: "An adventure game where you play as a brave gladiator fighting others", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/484.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/484.jpg" },
+  { name: "Hammer 2 Reloaded", desc: "A fast-paced action game where you swing a hammer to defeat enemies.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/483.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/483.jpg" },
+  { name: "PikuNiku", desc: "A cute and colorful puzzle game where you help a little bird collect eggs.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/482.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/482.jpg" },
+  { name: "SCP Containment Breach", desc: "A psychological horror game where you must contain anomalous objects within a research facility.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/481.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/481.jpg" },
+  { name: "Scampton The Great", desc: "A whimsical adventure game set in the charming town of Scampton.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/480.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/480.jpg" },
+  { name: "Rhythm Heaven", desc: "A delightful rhythm game with catchy tunes and charming characters.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/455.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/455.jpg" },
+  { name: "Pizza Tower", desc: "A high-octane 2D platformer inspired by Wario Land. Move fast, smash through walls, and save your pizzeria!", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/394.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/388.png" },
+  { name: "60 Seconds", desc: "A physics-based climbing game where you scale a procedurally generated mountain with realistic movement.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/479.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/479.png" },
+  { name: "PEAK", desc: "A physics-based climbing game where you scale a procedurally generated mountain with realistic movement.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/471.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/471.jpg" },
+  { name: "Trombone Champ", desc: "A rhythm game where you play the trombone by sliding your mouse to match musical notes.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/472.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/472.jpg" },
+  { name: "Clustertruck", desc: "A fast-paced parkour game where you jump between moving trucks in chaotic highway levels.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/473.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/473.jpg" },
+  { name: "Granny 3", desc: "The third installment of the horror escape game where you must escape Granny's house with new challenges.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/474.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/474.jpg" },
+  { name: "Grand Theft Auto 3", desc: "The classic open-world crime game that revolutionized the genre. Explore Liberty City and build your criminal empire.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/475.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/475.jpg" },
+  { name: "Inscryption", desc: "A deck-building roguelike horror game where you play cards in a dark, mysterious cabin.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/476.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/476.jpg" },
+  { name: "Lobotomy Corporation", desc: "A management simulation game where you manage a facility containing strange and dangerous creatures.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/477.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/477.jpg" },
+  { name: "Kick the Buddy", desc: "Explode, destroy, fire, shoot, smash, freeze, and toss the buddy with an endless arsenal!", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/470.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/470.jpg" },
+  { name: "La Madriguera", desc: "A Spanish indie game about a lazy bear trying to reach for his honey.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/468.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/468.jpg" },
+  { name: "Webdashers", desc: "Jump, fly, and flip your way through dangerous passages and spiky obstacles in this rhythm platformer.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/417.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/490.jpg" },
+  { name: "Plants Vs Zombies", desc: "Zombies are coming, defend your house!", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/467.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/467.jpg" },
+  { name: "Metal Gear Solid", desc: "A first-person stealth action game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/466.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/466.jpg" },
+  { name: "Hypper Sandbox", desc: "its like gmod but like those like indian instagram reel versions", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/465.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/465.avif" },
+  { name: "FNF vs Shucks V2", desc: "uhhh some FNF mod with bad jeffy guy", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/464.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/464.jpg" },
+  { name: "Cup Head", desc: "Fight a series of monsters to break your deal with the devil", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/266.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/188.jpg" },
+  { name: "YoHoHo.io", desc: "A pirate-themed multiplayer game where you sail the seas and battle other players.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/463.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/463.jpg" },
+  { name: "Totally Accurate Battle Simulator", desc: "A humorous physics-based battle game where you command a squad of soldiers in various scenarios.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/462.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/462.jpg" },
+  { name: "Just Shapes & Beats", desc: "A rhythm game where you must navigate through levels by hitting shapes to the beat.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/461.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/461.jpg" },
+  { name: "Into Space 2", desc: "A space exploration game where you can build and customize your own spacecraft.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/460.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/460.jpg" },
+  { name: "Animal Crossing", desc: "A life simulation game where you can live on a deserted island.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/459.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/459.jpg" },
+  { name: "Rocket Goal.io", desc: "A fast-paced soccer game where you score goals and avoid the opposing team.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/458.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/458.jpg" },
+  { name: "20 Minutes Till Dawn", desc: "Intense bullet hell survival game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/456.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/456.jpg" },
+  { name: "Cruelty Squad", desc: "A dark humor strategy game where you manage a squad of cruel soldiers.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/454.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/454.jpg" },
+  { name: "Plague Inc", desc: "A strategic simulation game where you play as a pathogen trying to infect and eliminate humanity.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/453.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/453.jpg" },
+  { name: "BeatBlock", desc: "A fast-paced rhythm game where you must hit blocks to the beat of the music.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/452.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/452.jpg" },
+  { name: "Escape Road 3", desc: "The third installment of the high-octane escape series with new vehicles and maps.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/451.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/451.jpg" },
+  { name: "Fih", desc: "A unique and mysterious adventure game with a minimalist aesthetic.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/450.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/450.jpg" },
+  { name: "Slendytubbies 2", desc: "The terrifying sequel with more maps, more monsters, and even more custards to collect.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/457.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/457.jpg" },
+  { name: "Slendytubbies 1", desc: "The original horror parody. Explore the map and collect custards while avoiding the monster.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/448.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/448.jpg" },
+  { name: "Lethal Ape", desc: "Its like lethal company but with apes.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/447.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/447.jpg" },
+  { name: "Spaceflight Simulator", desc: "Design, build, and fly your own rockets into space in this realistic physics simulator.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/446.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/446.jpg" },
+  { name: "Bad Piggies", desc: "Physics puzzles building pig contraptions", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/445.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/16.jpg" },
+  { name: "Stardew Valley", desc: "Escape to the countryside and build the farm of your dreams in this beloved open-ended farming RPG.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/444.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/444.jpg" },
+  { name: "Dice A Million", desc: "A high-stakes gambling simulator where you roll the dice to build your fortune or lose it all.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/441.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/441.jpg" },
+  { name: "Helltaker", desc: "A short game about a man who goes to hell to find demon girls to join his harem. Solve puzzles and survive.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/442.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/442.jpg" },
+  { name: "Vib-Ribbon", desc: "A unique rhythm game where the levels are generated by the music. Navigate the wire with Sharp the rabbit.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/443.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/443.jpg" },
+  { name: "Who's Your Daddy?", desc: "A comedic co-op game where you play as a confused father is trying to save his son from certain death.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/440.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/440.jpg" },
+  { name: "Minecraft 1.12.1", desc: "Minecraft 1.12 was the world of color update focused on expanding building options with vibrant colors", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/164.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/291.jpg" },
+  { name: "I Have No Mouth, and I Must Scream", desc: "A psychological horror adventure where you must outsmart a malevolent AI in a series of twisted trials.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/413.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/413.jpg" },
+  { name: "CheeseRoll", desc: "A physics-based racing game where you chase a giant wheel of cheese down a steep, treacherous hill.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/414.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/414.jpg" },
+  { name: "Cleggy Car", desc: "Navigate a wobbly, physics-driven car through challenging terrain in this quirky driving simulator.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/415.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/415.jpg" },
+  { name: "Overburden", desc: "A tense atmospheric horror game where you must manage a failing underground drill to survive.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/416.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/416.jpg" },
+  { name: "Brotato", desc: "A top-down arena shooter roguelite where you play a potato wielding up to 6 weapons at once.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/418.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/366.jpg" },
+  { name: "Serial Experiments Lain", desc: "A surreal, psychological journey into the Wired. Experience the cult classic in an interactive format.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/419.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/419.jpg" },
+  { name: "Stickman Duel", desc: "Engage in fast-paced stickman combat with various weapons and ragdoll physics.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/420.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/420.jpg" },
+  { name: "Your Only Move Is HUSTLE", desc: "A turn-based combat simulator that allows you to choreograph incredible, frame-perfect fight scenes.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/421.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/421.jpg" },
+  { name: "Hollow Knight: Silksong", desc: "Play as Hornet and explore a whole new kingdom of bugs and heroes in this highly anticipated sequel.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/423.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/423.jpg" },
+  { name: "Going Balls", desc: "Control a rolling ball through a wild world of obstacles and high-speed tracks.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/424.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/424.jpg" },
+  { name: "Bart Bash", desc: "A chaotic game where you must bash and crash through levels with explosive energy.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/426.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/426.jpg" },
+  { name: "Hobo 1", desc: "The original classic. Start your journey as a grumpy hobo and fight everyone in your path.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/427.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/427.jpg" },
+  { name: "Hobo 2: Prison Brawl", desc: "Locked up but not backing down. Fight your way through prison in the second installment of the series.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/437.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/425.jpg" },
+  { name: "Hobo 3: Wanted", desc: "The hobo is on the run from the police. Fight through the city and keep your freedom.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/439.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/437.jpg" },
+  { name: "Hobo 4: Total War", desc: "The hobo takes on the military in an all-out war. Use your unique 'skills' to defeat the army.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/425.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/439.jpg" },
+  { name: "Hobo 5: Space Brawls", desc: "The hobo heads to space for an out-of-this-world brawling adventure against alien foes.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/422.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/422.jpg" },
+  { name: "Cookie Clicker", desc: "The ultimate idle game. Bake an absurd amount of cookies and unlock bizarre upgrades.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/428.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/428.jpg" },
+  { name: "Little Alchemy 2", desc: "Combine elements to create the world from scratch in this relaxing and addictive puzzle game.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/429.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/429.jpg" },
+  { name: "Scary Shawarma", desc: "A horror-themed food stand simulation. Serve customers while surviving strange and spooky events.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/430.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/430.jpg" },
+  { name: "Command & Conquer", desc: "The classic real-time strategy game. Build your base, manage resources, and lead your army to victory.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/431.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/431.jpg" },
+  { name: "FISH", desc: "A simple yet atmospheric game about life under the water. Just keep swimming.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/432.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/432.jpg" },
+  { name: "Um Jammer Lammy", desc: "Grab your guitar and follow the rhythm in this stylish spin-off to PaRappa the Rapper.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/433.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/433.jpg" },
+  { name: "Brawl Simulator", desc: "Open boxes, collect brawlers, and upgrade your team in this fan-made strategic simulator.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/434.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/434.jpg" },
+  { name: "Google Baseball", desc: "Step up to the plate and hit home runs in this fun, fast-paced baseball game.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/435.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/435.jpg" },
+  { name: "Dumb Ways to Die", desc: "A collection of hilarious and dangerous mini-games where you must avoid a variety of silly deaths.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/436.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/436.jpg" },
+  { name: "Ultrapool", desc: "A high-octane take on pool with neon visuals and unique physics mechanics.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/438.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/438.jpg" },
+  { name: "A Bite at Freddy's", desc: "A tense horror survival game where you must monitor security cameras and manage power to survive the night against animatronic threats.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/412.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/412.jpg" },
+  { name: "Wheely", desc: "A charming physics-based puzzle game where you help a small red car named Wheely overcome obstacles and reach his goal.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/402.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/402.jpg" },
+  { name: "The World's Hardest Game", desc: "Test your skills and patience in this notoriously difficult precision puzzle game where you must navigate through treacherous levels.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/403.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/403.jpg" },
+  { name: "The World's Hardest Game 2", desc: "The sequel to the original challenge, featuring even more complex levels and obstacles to master.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/404.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/404.jpg" },
+  { name: "The World's Hardest Game 3", desc: "A third installment of the brutal puzzle series, pushing your reflexes and strategy to their limits.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/405.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/405.jpg" },
+  { name: "The World's Hardest Game 4", desc: "The ultimate test of endurance and precision in the long-running series of incredibly tough levels.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/406.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/406.jpg" },
+  { name: "Escape Road City 2", desc: "Drive fast and evade pursuit in this high-octane city racing and escape simulation.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/407.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/407.jpg" },
+  { name: "Lumines II", desc: "A stylish rhythm-puzzle game where you match colored blocks to the beat of an evolving soundtrack.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/408.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/408.jpg" },
+  { name: "Bank Robbery 2", desc: "Plan and execute the perfect heist in this tense sequel to the original tactical robbery game.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/409.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/409.jpg" },
+  { name: "Bank Robbery 3", desc: "Take your criminal career to the next level with more complex vaults and advanced security systems to bypass.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/410.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/410.jpg" },
+  { name: "Madness Combat: Project Nexus", desc: "Experience the brutal action of the Madness Combat universe in this intense fan-made Undertale-style duel.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/411.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/411.jpg" },
+  { name: "Alien Hominid", desc: "The classic fast-paced run-and-gun shooter. Fight off secret agents and reclaim your UFO in this iconic indie hit.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/393.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/382.png" },
+  { name: "Customer Support", desc: "A quirky and tense simulation where you must manage increasingly strange requests while keeping your cool.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/383.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/383.jpg" },
+  { name: "The Deadseat", desc: "A haunting atmosphere-driven experience. Navigate through the darkness and uncover the secrets of the deadseat.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/395.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/384.jpg" },
+  { name: "Fireboy and Watergirl: Forest Temple", desc: "The original cooperative puzzle platformer. Work together to navigate the Forest Temple and collect all the gems.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/385.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/385.jpg" },
+  { name: "Deltatraveler", desc: "A fan-made Undertale and Deltarune adventure. Join Kris, Susie, and Noelle as they travel through different worlds.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/388.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/386.jpg" },
+  { name: "Needy Streamer Overload", desc: "Manage the life of a young girl trying to become the #1 Internet Angel in this psychological multi-ending sim.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/389.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/387.jpg" },
+  { name: "TileTopia", desc: "A relaxing yet challenging puzzle game. Arrange tiles and clear the board in this addictive strategy experience.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/391.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/389.png" },
+  { name: "Earn to Die", desc: "Drive your way through a zombie apocalypse, upgrading your car to mow down the undead and reach safety.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/378.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/378.jpg" },
+  { name: "Earn to Die 2", desc: "The massive sequel featuring a new story mode, destructible vehicles, and even more zombies to smash through.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/379.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/379.jpg" },
+  { name: "Bart Blast", desc: "Join Bart in a high-octane explosive adventure. Use timing and strategy to blast your way through challenging levels.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/380.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/380.jpg" },
+  { name: "Bendy and the Ink Machine: All Chapters", desc: "Explore the decayed animation studio and escape the ink demon in this complete horror saga.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/374.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/374.jpg" },
+  { name: "Gacha Life", desc: "Create your own anime-style characters and dress them up in your favorite fashion outfits!", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/375.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/375.jpg" },
+  { name: "Gacha Verse", desc: "The sequel to Gacha World. Customize your heroes, battle in the arena, and explore a vast new world.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/376.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/376.jpg" },
+  { name: "Tung Sahur Horror", desc: "A terrifying stealth-horror game based on the tradition of waking people for Sahur. Don't let the entities catch you.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/377.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/377.jpg" },
+  { name: "Horror Tale", desc: "A scary adventure game where you must solve puzzles and save children from a mysterious masked kidnapper.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/373.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/373.jpg" },
+  { name: "Dumb Ways to Die", desc: "A collection of dangerous mini-games where you must stay alive to keep your beans safe.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/372.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/372.jpg" },
+  { name: "Bloons Tower Defense 1", desc: "The original classic that started the bloon-popping phenomenon.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/367.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/367.jpg" },
+  { name: "Bloons Tower Defense 2", desc: "More towers and tracks. Experience the sequel to the tower defense hit.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/368.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/368.jpg" },
+  { name: "Bloons Tower Defense 3", desc: "The third installment featuring new monkey towers and tougher bloons.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/369.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/369.jpg" },
+  { name: "Bloons Tower Defense 4", desc: "Massive graphical upgrades and career ranks for serious tower defense players.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/370.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/370.jpg" },
+  { name: "Bloons Tower Defense 5", desc: "The ultimate BTD experience with daily challenges and specialized building upgrades.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/371.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/371.jpg" },
+  { name: "Endoparasitic 2", desc: "The intense sequel where you must survive a research facility using only one arm while fighting off mutated horrors", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/365.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/365.jpg" },
+  { name: "Endoparasitic", desc: "A unique tactical horror game where you crawl through a nightmare using a single limb to move, reload, and shoot", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/364.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/364.jpg" },
+  { name: "Baby Sniper In Vietnam", desc: "A tactical sniping game where you must complete various missions and take out targets with precision and stealth", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/363.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/363.jpg" },
+  { name: "Shift at Midnight", desc: "Survive a terrifying night shift in this claustrophobic psychological horror experience", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/362.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/356.jpg" },
+  { name: "Road of Fury", desc: "Battle across a wasteland in this high-octane vehicular combat game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/361.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/355.jpg" },
+  { name: "Roulette Hero", desc: "Take a gamble in this intense game of chance and survival", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/360.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/354.jpg" },
+  { name: "Fear Assessment", desc: "Face your phobias in this psychological test of courage and reflexes", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/359.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/353.png" },
+  { name: "Dimension Incident", desc: "A surreal first-person platformer where you navigate through shifting dimensions", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/358.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/352.jpg" },
+  { name: "Raldi's Crackhouse", desc: "A chaotic parody of Baldi's Basics featuring Raldi and even stranger school rules", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/357.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/360.jpg" },
+  { name: "Christmas Massacre", desc: "An 80s-inspired slasher horror game where you must satisfy a talking Christmas tree", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/356.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/359.jpg" },
+  { name: "Boxing Random", desc: "Wacky physics-based boxing where one hit to the head wins the round", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/355.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/358.jpg" },
+  { name: "Volley Random", desc: "Fun ragdoll volleyball with random variations in every round", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/354.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/357.jpg" },
+  { name: "Basket Random", desc: "A chaotic two-player basketball game with ragdoll physics and random environments", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/353.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/362.png" },
+  { name: "Soccer Random", desc: "Soccer but with one button, crazy physics, and changing fields and players", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/352.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/361.jpg" },
+  { name: "Little Big Planet", desc: "A whimsical world of platforming and creativity where you can play, create, and share your own levels while playing as sackboy", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/351.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/351.jpg" },
+  { name: "The Binding of Isaac: Rebirth", desc: "A randomly generated action RPG shooter with heavy rogue-like elements. Follow Isaac on his journey to escape his mother", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/350.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/350.jpg" },
+  { name: "Littlest Pet Shop City Friends", desc: "Explore the city, play fun mini-games, and collect adorable pets in this charming adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/348.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/349.jpg" },
+  { name: "Cloverpit", desc: "A dark gambling rogue-lite. Beat the slot machine, pay your debts, and escape the pit", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/342.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/343.jpg" },
+  { name: "Peaks of Yore", desc: "A first-person physics-based climbing game set in the great outdoors", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/343.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/344.jpg" },
+  { name: "Silent Hill", desc: "The psychological horror classic. Navigate the fog-filled town and face your deepest fears", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/344.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/345.jpg" },
+  { name: "Dad 'n Me", desc: "A classic side-scrolling beat 'em up where you play as a purple bully causing chaos at the park", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/345.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/346.jpg" },
+  { name: "Five Nights at Candy's 1", desc: "A popular fan-made horror game inspired by FNAF, featuring Candy the Cat and his robotic friends", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/346.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/347.jpg" },
+  { name: "Five Nights at Candy's 2", desc: "The sequel to the fan-made hit, with new mechanics and even more terrifying animatronics to avoid", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/347.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/348.jpg" },
+  { name: "Untitled Goose Game", desc: "A game where you are a goose let loose on an unsuspecting village terroizing EVERYONE", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/341.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/342.jpg" },
+  { name: "Earthbound", desc: "An RPG where a young boy named Ness and his friends must save the world from an intergalactic threat", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/339.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/340.jpg" },
+  { name: "Hamtaro: Ham-Ham Heartbreak", desc: "Help Hamtaro and Bijou reunite Ham-Hams and repair broken hearts in this charming adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/336.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/337.jpg" },
+  { name: "Class of '09", desc: "An anti-visual novel where you navigate the toxic social landscape of high school with dark humor", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/337.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/338.jpg" },
+  { name: "Antonblast", desc: "An explosive, high-speed action platformer where you must reclaim your prized spirit collection", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/338.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/339.jpg" },
+  { name: "Super Monkey Ball", desc: "Roll your ball through challenging suspended courses, reach the goal and collect bannanas", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/index.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/336.jpg" },
+  { name: "Iron Lung", desc: "Pilot a cramped submarine through an ocean of blood on an alien moon in a claustrophobic space", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/306.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/328.jpg" },
+  { name: "Superhot", desc: "Time only moves when you move, strategy and aim combine in this unique FPS where bullets crawl past as you", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/299.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/321.jpg" },
+  { name: "OMORI", desc: "A world full of colorful friends and foes as you navigate through a surreal psychological horror adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/290.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/312.jpg" },
+  { name: "Fear & Hunger", desc: "A brutal and unforgiving dungeon crawler that explores dark themes and challenges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/305.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/327.jpg" },
+  { name: "Doodle Jump", desc: "The classic arcade hit! Guide the Doodler on a journey up a sheet of graph paper", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/298.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/320.jpg" },
+  { name: "Karlson", desc: "A physics-based parkour action game where you must use movement and weapons to reach the milk at the end of the level", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/289.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/311.jpg" },
+  { name: "Toss The Turtle", desc: "Blast off and toss your turtle as far as possible using cannons, bombs, and jetpacks in this classic launcher game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/311.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/334.jpg" },
+  { name: "Survivor.io", desc: "Battle against thousands of zombies and survive as long as possible by upgrading your weapons and skills", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/310.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/333.jpg" },
+  { name: "People Playground", desc: "A physics-based sandbox where you can experiment with various tools, weapons, and characters in a large open space", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/309.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/332.jpg" },
+  { name: "Papers, Please", desc: "Glory to Arstotzka. Work as an immigration inspector and decide who enters while managing your family's survival", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/308.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/331.jpg" },
+  { name: "Beeswarm Simulator (html version)", desc: "That one roblox game where you collect bees as slaves, except someone remade it in html", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/312.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/335.jpg" },
+  { name: "Time Shooter 3: SWAT", desc: "Enter the role of a SWAT officer in this time-bending tactical shooter", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/303.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/325.jpg" },
+  { name: "Time Shooter 2", desc: "The sequel to the time-bending shooter with more weapons, more enemies, and more complex levels", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/302.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/324.jpg" },
+  { name: "Time Shooter 1", desc: "A minimalist shooter where time stops when you do, carefully navigate through a room of enemies", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/301.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/323.jpg" },
+  { name: "The Man FROM The Window", desc: "A horror experience where you must hide from a mysterious presence lurking outside your home", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/293.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/315.jpg" },
+  { name: "Real Flight Simulator", desc: "A detailed flight simulation featuring realistic controls and a variety of aircraft to master", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/294.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/316.jpg" },
+  { name: "Johnny Trigger", desc: "A stylish shooter where timing is everything as you flip through the air taking down enemies", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/288.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/310.jpg" },
+  { name: "Kirby Soft & Wet", desc: "A Kirby adventure featuring classic copy abilities and physics-based platforming challenges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/292.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/314.jpg" },
+  { name: "VS Rewrite: ROUND 2", desc: "Part two of the original fan mod, hit the notes perfectly to survive this intense musical duel", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/304.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/326.jpg" },
+  { name: "Speed Stars", desc: "Test your reflexes in this competitive athletic racing game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/index.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/317.jpg" },
+  { name: "Stickman Destruction", desc: "Perform incredible stunts and cause maximum damage to your stickman character", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/296.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/318.jpg" },
+  { name: "Stickman Fight Ragdoll", desc: "Engage in chaotic, ragdoll-physics combat where you must swing your way to victory", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/297.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/319.jpg" },
+  { name: "Gobble", desc: "Control a hungry monster beneath the ground and swallow everything in your path", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/291.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/313.jpg" },
+  { name: "Tag", desc: "A fast-paced local multiplayer game of Tag! Run, jump, and dodge your friends", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/300.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/322.png" },
+  { name: "BitPlanes", desc: "A retro-inspired aerial combat game, maneuver through the skies and shoot down enemy aircraft to claim victory", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/307.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/329.jpg" },
+  { name: "Half Life: Opposing Force", desc: "The first official expansion for Valves groundbreaking Half-Life", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/269.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/296.jpg" },
+  { name: "A Difficult Game About Climbing", desc: "A physics-based platformer where you control a climber's hands to ascend a treacherous mountain", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/172.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/294.jpg" },
+  { name: "Stick War Legacy", desc: "A popular mobile strategy game where you lead armies of stick figures, managing resources like gold to build units", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/171.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/293.jpg" },
+  { name: "Buster Jam", desc: "A fast-paced, cartoon-style action-adventure game with hectic platforming and hilarious boss battles", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/170.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/292.jpg" },
+  { name: "Dungeons & Degenerate Gamblers", desc: "A pixel-art roguelike deck-builder that twists traditional blackjack", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/173.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/295.jpg" },
+  { name: "Gorilla Tag", desc: "VR-inspired physics game where you swing and climb as gorillas through colorful environments", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/161.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/289.jpg" },
+  { name: "Goblin Goopmaxxing", desc: "A dark comedy sandbox story about brewing bizarre potions and experimenting on unfortunate goblin specimens", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/160.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/288.jpg" },
+  { name: "Midnight Shift", desc: "Tense horror game where you survive a night shift with supernatural occurrences and jump scares", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/159.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/287.jpg" },
+  { name: "Orange Roulette", desc: "Colorful Russian roulette-style game with fruit-themed weapons and unpredictable outcomes", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/158.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/286.jpg" },
+  { name: "Five Nights at Winstons", desc: "Office-themed horror game inspired by FNAF with quirky animatronics and survival mechanics", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/157.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/285.jpg" },
+  { name: "Final Fantasy VII", desc: "Iconic RPG adventure with memorable characters, epic story, and turn-based combat system", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/156.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/284.jpg" },
+  { name: "Please Dont Touch Anything", desc: "Interactive horror experience where you must resist touching objects with escalating consequences", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/155.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/283.jpg" },
+  { name: "Minesweeper Classic", desc: "A single-player logic puzzle where you clear a grid of hidden mines by revealing tiles", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/162.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/290.jpg" },
+  { name: "Doom 3", desc: "A sci-fi horror first-person shooter at a Mars research base where teleportation experiments open a gateway to Hell, unleashing demons and zombies.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/282.jpg" },
+  { name: "Slendy Tubbies", desc: "A popular indie horror game series blending the cute Teletubbies with the terrifying mechanics of Slender", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/273.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/281.jpg" },
+  { name: "Pixel Gun 3D", desc: "A popular blocky pixelated first-person shooter and a campaign where players fight hordes of pixelated zombies", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/272.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/280.jpg" },
+  { name: "Flying Gorilla", desc: "A free, addictive 3D mobile arcade runner where players control a flying gorilla", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/271.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/279.jpg" },
+  { name: "Eat The Rich", desc: "An Incremental Black Friday Simulator where you gather a mob and score massive savings!", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/270.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/278.jpg" },
+  { name: "Grand Thef Auto Vice City", desc: "An 80s-inspired open-world crime saga. Drive fast, build a criminal empire, and shoot your way to the top in a neon-soaked city", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/149.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/272.jpg" },
+  { name: "Heretic", desc: "A dark medieval first-person shooter. Wield powerful magic and weapons to battle hordes of dark fantasy creatures.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/150.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/273.jpg" },
+  { name: "Bacon May Die", desc: "A fast-paced, 2D run and gun fighting game where you play as an angry pig warrior", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/151.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/274.jpg" },
+  { name: "Oneshot", desc: "A unique narrative puzzle game. Guide a child through a strange, dying world, forming a unique bond that transcends the game itself", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/152.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/275.jpg" },
+  { name: "Jelly Drift", desc: " A wobbly physics-based racer. Master the slippery momentum of your jelly car to drift and slide around colorful tracks", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/153.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/276.jpg" },
+  { name: "FNF Rewrite", desc: "A deceptive Friday Night Funkin' mod featuring the EXE character Rewrite. Starts as a typical horror mod before revealing a twist, with only two intense songs", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/154.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/277.jpg" },
+  { name: "Terraria", desc: "2D sandbox adventure with exploration, building, crafting, and combat in a procedurally generated world", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/165.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/271.jpg" },
+  { name: "Celeste", desc: "Precision platformer about climbing a mountain while overcoming personal struggles and challenges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/147.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/270.jpg" },
+  { name: "Burrito Bison", desc: "Physics based launch game where you catapult a luchador through candy-filled worlds to rescue gummy bears", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/267.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/130.jpg" },
+  { name: "Tanuki Sunset", desc: "Radical longboarding game with stylish tricks, smooth controls, and a killer sunset aesthetic", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/146.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/269.jpg" },
+  { name: "SwordFight!!", desc: "A Cool 2bit sword fighting and also bow shooting 1 on 1 combat game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/145.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/268.jpg" },
+  { name: "Station Saturn", desc: "Space themed first person shooter where you just shoot the enemy robots", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/144.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/267.jpg" },
+  { name: "Spelunky Classic HD", desc: "Roguelike cave exploration game with procedurally generated levels and treasure hunting", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/143.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/266.jpg" },
+  { name: "Sonic.EXE", desc: "Horror-themed Sonic fangame based on the popular creepypasta with disturbing visuals and challenges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/142.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/265.jpg" },
+  { name: "Minesweeper Plus", desc: "Enhanced version of the classic puzzle game with new modes, challenges, and visual themes", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/141.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/264.jpg" },
+  { name: "Kitty Toy", desc: "Interactive cat toy simulation with various toys and playful feline behaviors", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/140.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/263.jpg" },
+  { name: "Happy Wheels", desc: "Brutal physics-based obstacle course game with ragdoll characters and user-created levels", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/139.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/174.jpg" },
+  { name: "Google Feud", desc: "Guess what people are searching for on Google in this fun and challenging word game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/138.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/262.jpg" },
+  { name: "Basketball Stars", desc: "Fast-paced basketball game with arcade-style controls and competitive multiplayer matches", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/137.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/261.jpg" },
+  { name: "Daggerfall", desc: "Classic Elder Scrolls RPG with massive open world and deep character customization", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/136.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/252.jpg" },
+  { name: "Portal", desc: "Mind-bending puzzle game with portal gun mechanics and dark humor", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/135.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/253.jpg" },
+  { name: "Ice Dodo", desc: "3D obstacle course game with simple controls but complex challenging maps", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/134.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/254.jpg" },
+  { name: "Doom", desc: "The original FPS that revolutionized gaming with fast-paced demon slaying action", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/133.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/255.jpg" },
+  { name: "Doom 2", desc: "Sequel to the iconic FPS with new weapons, enemies, and hellish levels", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/398.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/257.jpg" },
+  { name: "Call of Duty: World at War", desc: "Intense DS version of the WWII FPS", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/130.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/258.jpg" },
+  { name: "Call of Duty 4: Modern Warfare", desc: "DS Version of the modern military shooter", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/129.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/259.jpg" },
+  { name: "Kart Bros", desc: "Free online kart racing game with wild antics, power-ups, and multiplayer action", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/?ms=1&msstart_sdk_init=eyJwYXJlbnRPcmlnaW4iOiJodHRwczovL3d3dy5tc24uY29tIiwiY2xpZW50SWQiOiIyRDNDRjBEODBGRUQ2RDVDMDFDN0U2MjEwRTlFNkNGRCIsImxvY2FsZSI6ImVuLXVzIiwiZW50cnlQb2ludElkIjoiIiwic3dpdGNoR2FtZVBheWxvYWQiOnsic3dpdGNoZWRUbyI6IjlwOTc4OHM2OTdqYyIsInZhbHVlIjp7fX19#", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/260.jpg" },
+  { name: "Peggle", desc: "Addictive physics puzzle game where you shoot balls to clear orange pegs with satisfying challenges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/127.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/251.jpg" },
+  { name: "Ace Attorny", desc: "Courtroom drama adventure where you investigate crimes and defend clients with evidence and logic", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/126.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/250.jpg" },
+  { name: "FNF Agoti", desc: "Friday Night Funkin' mod featuring the popular OC character Agoti with original tracks", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/125.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/249.jpg" },
+  { name: "FNF Black Betrayal", desc: "FNF mod based on the Among Us mod with the black imposter going crazy", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/124.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/248.jpg" },
+  { name: "FNF B-Side", desc: "FNF mod featuring remixed B-side versions of original tracks with new visuals", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/123.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/247.jpg" },
+  { name: "FNF Camellia", desc: "Challenging FNF mod featuring high-BPM tracks from artist Camellia", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/122.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/246.jpg" },
+  { name: "FNF Impostor V4", desc: "Among Us themed FNF mod with sus rhythms and impostor gameplay", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/121.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/245.jpg" },
+  { name: "FNF Indie Cross", desc: "Crossover FNF mod featuring characters from popular indie games", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/120.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/244.jpg" },
+  { name: "FNF Kapi", desc: "FNF mod featuring the arcade-loving cat character Kapi with arcade-style tracks", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/119.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/243.jpg" },
+  { name: "FNF Mario Madness", desc: "Mario-themed FNF mod with madness-induced versions of classic characters", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/118.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/242.jpg" },
+  { name: "FNF Pibby Apocalypse", desc: "FNF mod based on the Pibby corruption concept with glitch-themed horror", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/117.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/241.jpg" },
+  { name: "FNF Shaggy X Matt", desc: "FNF crossover mod featuring Shaggy and Matt from Wii Sports in musical battles", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/116.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/240.jpg" },
+  { name: "FNF Sonic.exe", desc: "Horror-themed FNF mod based on the Sonic.exe creepypasta with intense rhythms", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/115.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/239.jpg" },
+  { name: "FNF Garcello", desc: "Emotional FNF mod featuring the character Garcello with soulful tracks", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/114.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/238.jpg" },
+  { name: "FNF Hit Single", desc: "FNF mod with that blue singing guy that everyone likes", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/113.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/237.jpg" },
+  { name: "Papa's Donuteria", desc: "Fry and decorate delicious donuts for wacky customers in this time-management challenge", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/275.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/297.jpg" },
+  { name: "Papa's Burgeria", desc: "Classic burger-flipping action where you grill patties and build the perfect burger", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/276.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/298.jpg" },
+  { name: "Papa's Cheeseria", desc: "Craft gourmet grilled cheese sandwiches with a variety of breads, toppings, and fries", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/277.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/299.png" },
+  { name: "Papa's Cupcakeria", desc: "Bake and frost custom cupcakes for every season in the town of Frostfield", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/278.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/300.jpg" },
+  { name: "Papa's Freezeria", desc: "Mix and blend frozen treats on Calypso Island while managing a busy summer crowd", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/279.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/301.jpg" },
+  { name: "Papa's Hot Doggeria", desc: "Serve up stadium favorites by grilling hot dogs and pouring popcorn for hungry fans", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/280.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/302.jpg" },
+  { name: "Papa's Pancakeria", desc: "Flip pancakes, waffles, and french toast while serving up some breakfast cheer", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/281.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/303.jpg" },
+  { name: "Papa's Pastaria", desc: "Master the art of pasta-making by boiling noodles and adding the perfect sauces and toppings", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/282.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/304.jpg" },
+  { name: "Papa's Scooperia", desc: "Bake warm cookies and scoop delicious sundaes for customers in the big city", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/283.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/305.jpg" },
+  { name: "Papa's Sushiria", desc: "Roll up fresh sushi and serve bubble tea in this fast-paced culinary experience", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/284.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/306.jpg" },
+  { name: "Papa's Taco Mia", desc: "Stuff and serve custom tacos to hungry customers in this classic cooking challenge", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/285.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/307.jpg" },
+  { name: "Papa's Wingeria", desc: "Toss wings in signature sauces and arrange them perfectly for the local crowd", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/286.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/308.png" },
+  { name: "Papa's Pizzeria", desc: "The original game that started it all—bake and top pizzas for the residents of Tastyville", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/287.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/309.jpg" },
+  { name: "Achillies 2", desc: "Sequel to the action-packed Achillies game with enhanced combat and story", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/112.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/236.jpg" },
+  { name: "Russian Counter Strike", desc: "Counter-Strike inspired tactical shooter with Russian military themes", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/111.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/235.jpg" },
+  { name: "Deltarune", desc: "RPG from Undertale creator featuring Kris and Susie in a dark world adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/110.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/234.jpg" },
+  { name: "Learn to Fly 3", desc: "Physics-based game where you help a penguin achieve flight through various methods", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/109.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/233.jpg" },
+  { name: "Lego Batman 2", desc: "LEGO action-adventure featuring Batman and DC superheroes in Gotham City", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/108.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/232.jpg" },
+  { name: "Lego Starwars Complete Saga", desc: "Complete LEGO Star Wars experience covering all six episodes with humor and action", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/107.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/231.jpg" },
+  { name: "Madness Interactive", desc: "Fast-paced stick figure combat game with intense action and ragdoll physics", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/106.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/230.jpg" },
+  { name: "Tony Hawks Pro Skater", desc: "Classic skateboarding game with trick combos, iconic skaters, and great soundtrack", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/105.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/229.jpg" },
+  { name: "Postal", desc: "Controversial top-down shooter known for its dark humor and violent gameplay", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/104.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/228.jpg" },
+  { name: "Resident Evil 3", desc: "Survival horror game featuring Jill Valentine escaping Nemesis in Raccoon City", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/103.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/227.jpg" },
+  { name: "Scribblenauts", desc: "Puzzle game where you solve challenges by summoning objects you write", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/102.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/226.jpg" },
+  { name: "Sprunki", desc: "Basically a copy of Incredibox but with little furry creatures", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/101.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/225.jpg" },
+  { name: "Strange Rope Police", desc: "Physics-based game with rope mechanics and law enforcement themes", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/100.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/224.jpg" },
+  { name: "Street Fighter III", desc: "Classic fighting game known for parry system and competitive gameplay", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/99.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/223.jpg" },
+  { name: "Super Liquid Soccer", desc: "Arcade soccer game with fluid physics and exaggerated gameplay mechanics", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/98.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/222.jpg" },
+  { name: "Tempoverdose", desc: "Rhythm game with intense tempo-based challenges and electronic music", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/97.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/221.jpg" },
+  { name: "Abandoned", desc: "Escape room type game where you need to figure out how to get out of each", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/96.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/220.jpg" },
+  { name: "Wolfenstein 3D", desc: "The pioneer FPS game where you battle Nazis as Allied spy B.J. Blazkowicz", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/95.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/219.jpg" },
+  { name: "Zombotron Reboot", desc: "Action-packed platform shooter with physics-based combat in zombie-infested world", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/94.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/218.jpg" },
+  { name: "Mortal Kombat 4", desc: "Classic fighting game with brutal fatalities and iconic characters in fourth installment", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/93.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/fuckthis.jpg" },
+  { name: "The Legend of Zelda Majora's Mask", desc: "A dark adventure through a doomed world where you have only 3 days to prevent the moon from crashing", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/90.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/216.jpg" },
+  { name: "Cooking Mama 3", desc: "Cook delicious meals with Mama's guidance in this interactive culinary adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/89.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/215.jpg" },
+  { name: "Cooking Mama 2", desc: "Continue your cooking journey with new recipes and kitchen challenges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/88.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/214.jpg" },
+  { name: "Cooking Mama", desc: "Learn to cook various dishes with step-by-step instructions from Mama", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/87.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/213.jpg" },
+  { name: "BloodMoney", desc: "A gritty crime thriller about the consequences of choices in the criminal underworld", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/86.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/212.jpg" },
+  { name: "Big Shot Boxing", desc: "Rise through the ranks in this intense boxing simulation and become the champion", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/85.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/211.jpg" },
+  { name: "Assessment Examination", desc: "A comprehensive test covering multiple subjects to evaluate academic progress and knowledge retention", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/84.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/210.jpg" },
+  { name: "Schoolboy Runaway", desc: "A somewhat horror game where you control a schoolboy trying to escape his troubled home life", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/83.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/209.jpg" },
+  { name: "Fears To Fathom: Home Alone", desc: "A horror game where you are home alone and must survive a stalker's terrifying visits", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/82.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/208.jpg" },
+  { name: "Dan The Man", desc: "A side-scrolling beat 'em up where you fight through hordes of enemies to save your friends", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/81.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/207.jpg" },
+  { name: "Resident Evil 2", desc: "Survival horror game where you fight zombies in a doomed police station", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/80.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/205.jpg" },
+  { name: "Get Yoked", desc: "A fitness simulator where you lift weights and manage your gym", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/79.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/204.jpg" },
+  { name: "Douche Bag Life", desc: "A satirical life simulator where you make terrible choices to become the ultimate bro", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/78.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/203.jpg" },
+  { name: "Donkey Kong", desc: "Classic arcade game where Jumpman must rescue his girlfriend from a giant ape", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/77.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/202.jpg" },
+  { name: "Apple Worm", desc: "A retro arcade game where you guide a worm to eat apples and grow longer", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/75.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/201.jpg" },
+  { name: "Chess", desc: "A classic strategy game where two kings battle to the death", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/74.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/200.jpg" },
+  { name: "Doki Doki Literature Club", desc: "A cute dating simulator where you write poems for your crush, but something is terribly wrong", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/73.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/199.jpg" },
+  { name: "Getting Over It", desc: "A frustrating climbing game where you use a hammer to scale a mountain of junk", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/72.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/198.jpg" },
+  { name: "Toca-Boca-World", desc: "A digital toy box where you create your own stories and worlds.", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/?deeplinksURI=null%3A%2F%2F&deeplinksApp=com.tocaboca.tocalifeworld&quotaBytes=89000000&naturalOrientation=portrait&invertNaturalOrientation&forcedNaturalOrientation&jitterBufferMin=0&deeplinksService=true&backOnDisconnected=true&disconnectedMessage=null&api=%7B%22back%22%3Afalse%7D&title=Toca+Boca+World", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/206.jpg" },
+  { name: "Tattletail", desc: "Feed and care for a creepy, talking toy that wanders your house at night", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/71.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/196.jpg" },
+  { name: "Sonic the Hedgehog 3", desc: "Classic platformer with Sonic and Tails vs Dr. Robotnik", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/69.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/189.jpg" },
+  { name: "Sonic the Hedgehog 2", desc: "Iconic sequel introducing Tails and spin dash move", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/68.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/190.jpg" },
+  { name: "Sonic Mania", desc: "Modern 2D Sonic with remixed classics and new zones", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/67.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/191.jpg" },
+  { name: "Sonic CD", desc: "Time-travel adventure with past and future versions", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/66.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/192.jpg" },
+  { name: "War The Knights", desc: "Medieval knight battles and castle sieges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/70.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/193.jpg" },
+  { name: "Football Bros", desc: "Arcade football with simple controls and power-ups", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/194.jpg" },
+  { name: "Buckshot Roulette", desc: "Russian Roulette type game with a TWIST", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/63.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/187.jpg" },
+  { name: "Slime Rancher", desc: "Suck and collect slimes and raise them in a ranch", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/64.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/186.jpg" },
+  { name: "FNAF: Pizza Sim", desc: "Manage your own pizzeria while surviving animatronic horrors", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/1.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/1.jpg" },
+  { name: "Baseball Bros", desc: "Engage in exciting baseball matches with strategic gameplay", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/265.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/2.jpg" },
+  { name: "A Dance of Fire and Ice", desc: "Rhythm game requiring perfect timing between two spheres", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/3.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/3.jpg" },
+  { name: "Smashy Kart", desc: "High-speed kart racing with demolition derby elements", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/400.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/4.jpg" },
+  { name: "Retro Bowl College", desc: "College football management simulation", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/399.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/7.jpg" },
+  { name: "Deepest Sword", desc: "Adventure game about retrieving the deepest sword", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/263.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/8.jpg" },
+  { name: "Tomodachi Life", desc: "Life simulation with quirky island characters", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/5.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/9.jpg" },
+  { name: "FNAF: Sister Location", desc: "Survival horror in a high-tech facility", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/6.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/10.jpg" },
+  { name: "Fallout", desc: "Post-apocalyptic RPG exploring wastelands", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/7.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/11.jpg" },
+  { name: "Rocket League", desc: "Soccer with rocket-powered cars", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/262.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/12.jpg" },
+  { name: "Street Fighter II", desc: "Classic fighting game with special moves", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/261.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/13.jpg" },
+  { name: "Super Star Car", desc: "Racing with customizable super cars", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/8.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/14.jpg" },
+  { name: "Steal a Brainrot Online", desc: "Multiplayer game about strategic theft", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/9.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/15.jpg" },
+  { name: "Among Us (real)", desc: "Social deduction identifying impostors", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/?deeplinksURI=null%3A%2F%2F&deeplinksApp=com.innersloth.spacemafia&naturalOrientation=landscape&forcedNaturalOrientation&autofitOnConnect&jitterBufferMin=0&deeplinksService=true&backOnDisconnected=true&disconnectedMessage=null&api=%7B%22back%22%3Afalse%7D&title=Among+Us", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/17.jpg" },
+  { name: "Yandere Simulator", desc: "Stealth game eliminating rivals", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/12.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/18.jpg" },
+  { name: "Twerk Race 3D", desc: "I dont even want to describe this game...", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/13.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/19.jpg" },
+  { name: "Quake III", desc: "Classic arena shooter with fast combat", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/14.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/20.jpg" },
+  { name: "Nubby's Number Factory", desc: "Mathematical puzzle challenges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/17.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/23.jpg" },
+  { name: "Generic Fighter Maybe", desc: "Combat with fighting styles", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/18.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/24.jpg" },
+  { name: "Death Run 3D", desc: "Treacherous obstacle course navigation", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/19.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/25.jpg" },
+  { name: "Clash Royale", desc: "Strategic card-based battles", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/andurdingus.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/26.jpg" },
+  { name: "PaRappa The Rapper", desc: "Rhythm-based music game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/22.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/27.jpg" },
+  { name: "Hollow Knight", desc: "Metroidvania in underground kingdom", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/23.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/28.jpg" },
+  { name: "Binding of Issac WOTL", desc: "Rogue-like dungeon crawler", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/24.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/29.jpg" },
+  { name: "Blade Ball", desc: "Fast-paced ball throwing game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/25.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/30.jpg" },
+  { name: "Ages of Conflict", desc: "Historical strategy warfare game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/26.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/31.jpg" },
+  { name: "Triva Crack", desc: "Addictive trivia knowledge challenge", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/27.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/32.jpg" },
+  { name: "Bow Masters", desc: "Precision archery physics game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/28.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/33.jpg" },
+  { name: "Angry Birds", desc: "Classic physics puzzle destruction", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/29.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/34.jpg" },
+  { name: "FNAF: World", desc: "RPG with FNAF characters", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/30.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/36.jpg" },
+  { name: "Solar Smash", desc: "Planet destruction simulator", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/31.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/37.jpg" },
+  { name: "Idle Mining Empire", desc: "Addictive mining clicker game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/260.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/390.jpg" },
+  { name: "Highway Racers 2", desc: "High-speed racing action", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/32.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/38.jpg" },
+  { name: "Bounce Masters", desc: "Physics bouncing challenges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/33.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/39.jpg" },
+  { name: "R.E.P.O", desc: "Stealth vehicle repossession", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/34.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/40.jpg" },
+  { name: "Raft", desc: "Ocean survival building floating home", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/35.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/41.jpg" },
+  { name: "Side Effects", desc: "Puzzle cause and effect relationships", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/36.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/42.jpg" },
+  { name: "Slender", desc: "Horror survival exploration game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/37.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/43.jpg" },
+  { name: "Line Rider", desc: "Creative physics track drawing", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/38.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/44.jpg" },
+  { name: "Kindergarten 3", desc: "Dark humor school adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/39.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/45.jpg" },
+  { name: "Kindergarten 2", desc: "Strange school comedy sequel", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/40.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/46.jpg" },
+  { name: "Kindergarten", desc: "Strange school comedy sequel", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/41.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/47.jpg" },
+  { name: "Granny 2", desc: "Sequel horror escape game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/258.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/49.jpg" },
+  { name: "Granny", desc: "Classic horror escape game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/257.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/50.jpg" },
+  { name: "Bad Parenting", desc: "Dark comedy parenting simulation", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/42.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/51.jpg" },
+  { name: "Baldis Basics", desc: "Survival horror educational parody", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/43.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/52.jpg" },
+  { name: "Candy Crush", desc: "Addictive match-3 puzzle game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/45.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/54.jpg" },
+  { name: "That's Not My Neighbor", desc: "Doorman identity verification game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/47.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/56.jpg" },
+  { name: "ULTRAKILL", desc: "Fast-paced retro-style shooter", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/48.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/57.jpg" },
+  { name: "WebFishing", desc: "Relaxing fishing simulation game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/49.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/58.jpg" },
+  { name: "Super Falling Fred", desc: "Endless falling obstacle avoidance", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/256.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/59.jpg" },
+  { name: "Pokemon Emerald", desc: "Classic Pokemon RPG adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/255.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/62.jpg" },
+  { name: "Impossible Quiz 2", desc: "Tricky brain-teasing questions", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/63.jpg" },
+  { name: "Super Smash Flash", desc: "Platform fighting game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/253.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/64.jpg" },
+  { name: "Idle Breakout", desc: "Addictive brick breaking idle game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/252.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/65.jpg" },
+  { name: "Gun Mayhem 2", desc: "Chaotic platform shooter battles", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/251.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/66.jpg" },
+  { name: "Gun Mayhem", desc: "Original chaotic platform shooter", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/250.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/67.jpg" },
+  { name: "Big Tower Tiny Square", desc: "Precision platforming challenges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/249.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/68.jpg" },
+  { name: "Big Tower Tiny Square 2", desc: "Sequel precision platformer", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/248.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/69.jpg" },
+  { name: "Pokemon Firered", desc: "Classic Pokemon adventure remake", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/247.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/72.jpg" },
+  { name: "Stake Mines", desc: "Cryptocurrency mining strategy", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/246.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/73.jpg" },
+  { name: "Blumgi Rocket", desc: "Physics-based slime platformer", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/245.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/74.jpg" },
+  { name: "Raft Wars 2", desc: "Strategic water balloon battles", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/244.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/75.jpg" },
+  { name: "8Ball Pool", desc: "Realistic pool physics game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/243.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/79.jpg" },
+  { name: "Escape Road", desc: "Puzzle road navigation game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/242.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/81.jpg" },
+  { name: "OvO", desc: "Minimalist platformer challenges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/241.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/82.jpg" },
+  { name: "Fruit Ninja", desc: "Slice flying fruit with precision", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/240.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/84.jpg" },
+  { name: "They're Coming", desc: "Horror survival defense game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/52.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/86.jpg" },
+  { name: "Flappy Bird", desc: "Addictive timing-based flying", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/239.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/87.jpg" },
+  { name: "Recoil", desc: "Physics-based shooting game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/238.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/88.jpg" },
+  { name: "Twitch Tetris", desc: "Classic block stacking puzzle", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/89.jpg" },
+  { name: "Ultimate Car Driving Game", desc: "Realistic driving simulation", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/237.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/90.jpg" },
+  { name: "Crazy Cattle 3D", desc: "Funny cattle herding game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/236.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/91.jpg" },
+  { name: "Run 3", desc: "Space tunnel running game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/235.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/92.jpg" },
+  { name: "Vex 8", desc: "Challenging obstacle course platformer", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/234.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/93.jpg" },
+  { name: "Apple Shooter", desc: "Precision apple shooting game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/233.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/94.jpg" },
+  { name: "Running Fred", desc: "Endless running obstacle course", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/232.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/95.jpg" },
+  { name: "Hextrix", desc: "Hexagon-based puzzle game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/231.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/96.jpg" },
+  { name: "Jelly Truck", desc: "Physics-based truck driving", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/230.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/97.jpg" },
+  { name: "Rooftop Snipers 2", desc: "2D shooter duel game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/229.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/98.jpg" },
+  { name: "Hole.io", desc: "Black hole consuming game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/228.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/100.jpg" },
+  { name: "Wrassling", desc: "Comical wrestling game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/227.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/102.jpg" },
+  { name: "Hillclimb Racing", desc: "Physics-based hill climbing", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/226.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/104.jpg" },
+  { name: "Level Devil", desc: "Challenging platformer levels", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/225.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/105.jpg" },
+  { name: "Temple Run 2", desc: "Endless running adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/224.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/106.jpg" },
+  { name: "Boxing Live 2", desc: "Physics-based boxing game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/223.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/107.jpg" },
+  { name: "Super Mario 64", desc: "Classic 3D platformer adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/222.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/109.jpg" },
+  { name: "Fruit Merge", desc: "Merge fruit puzzle game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/h", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/110.jpg" },
+  { name: "Wheelie Bike 2", desc: "Motorcycle stunt game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/221.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/111.jpg" },
+  { name: "Bloxorz", desc: "Block rolling puzzle game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/219.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/113.jpg" },
+  { name: "Worlds Hardest Game", desc: "Extremely challenging puzzles", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/218.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/115.jpg" },
+  { name: "Impossible Quiz", desc: "Tricky question challenges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/217.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/117.jpg" },
+  { name: "Stickman Hook", desc: "Swinging physics game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/216.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/118.jpg" },
+  { name: "Rio Rex", desc: "Dinosaur platformer adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/215.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/119.jpg" },
+  { name: "Stacktris", desc: "Tetris-inspired stacking game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/214.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/123.jpg" },
+  { name: "Plinko", desc: "Classic probability ball drop", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/213.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/125.jpg" },
+  { name: "Blocky Snakes", desc: "Block-based snake game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/212.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/127.jpg" },
+  { name: "Crossy Road", desc: "Endless road crossing", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/211.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/128.jpg" },
+  { name: "Happy Room", desc: "Weapons testing sandbox", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/210.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/129.jpg" },
+  { name: "Zombocalypse 2", desc: "Zombie survival shooter", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/209.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/131.jpg" },
+  { name: "Pou", desc: "Virtual pet care game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/397.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/133.jpg" },
+  { name: "Backrooms", desc: "Liminal space exploration", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/208.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/134.jpg" },
+  { name: "Getaway Shootout", desc: "Chaotic platform shooter", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/207.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/135.jpg" },
+  { name: "Snow Rider 3D", desc: "Snowboarding trick game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/206.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/136.jpg" },
+  { name: "Gladihoppers", desc: "Physics gladiator battles", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/205.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/137.jpg" },
+  { name: "Paper.io 2", desc: "Territory conquest game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/204.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/138.jpg" },
+  { name: "Poly Track", desc: "Geometric racing game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/203.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/139.jpg" },
+  { name: "Club Penguin", desc: "Virtual world social game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/140.jpg" },
+  { name: "Ragdoll Hit", desc: "Ragdoll physics combat", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/202.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/142.jpg" },
+  { name: "Gun Spin", desc: "Weapon spinning challenge", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/201.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/143.jpg" },
+  { name: "Thorns and Balloons", desc: "Balloon popping game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/144.jpg" },
+  { name: "Subway Surfers", desc: "Endless running adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/200.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/145.jpg" },
+  { name: "Block Blast", desc: "Block matching puzzle", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/199.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/146.jpg" },
+  { name: "Stacky Dash", desc: "Ball bouncing challenge", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/198.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/147.jpg" },
+  { name: "Drift Boss", desc: "Precision drifting game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/196.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/150.jpg" },
+  { name: "Friday Night Funkin", desc: "Rhythm music battles", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/195.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/151.jpg" },
+  { name: "COD Nazi Zombies Portable", desc: "Zombie survival shooter", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/194.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/152.jpg" },
+  { name: "Adventure Capitalist", desc: "Business idle clicker", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/193.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/153.jpg" },
+  { name: "1v1.lol", desc: "Building and shooting battles", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/313.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/154.jpg" },
+  { name: "Ragdoll Archers", desc: "Physics archery combat", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/192.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/155.jpg" },
+  { name: "Retro Bowl", desc: "Football management game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/191.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/158.jpg" },
+  { name: "Half Life", desc: "Sci-fi FPS adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/190.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/159.jpg" },
+  { name: "Jetpack Joyride", desc: "Endless flying adventure", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/189.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/160.jpg" },
+  { name: "Bloons TD 4", desc: "Tower defense strategy", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/188.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/161.jpg" },
+  { name: "Sand Game", desc: "Physics sand simulation", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/187.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/162.jpg" },
+  { name: "FNAF", desc: "Original horror survival", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/166.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/164.jpg" },
+  { name: "FNAF: 2", desc: "Sequel horror survival", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/167.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/165.jpg" },
+  { name: "FNAF: 3", desc: "Third installment horror", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/168.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/166.jpg" },
+  { name: "FNAF: 4", desc: "Nightmare horror survival", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/169.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/167.jpg" },
+  { name: "Madalin Stunt Cars 3", desc: "Car stunt driving", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/186.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/168.jpg" },
+  { name: "Tiny Fishing", desc: "Relaxing fishing game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/185.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/169.jpg" },
+  { name: "Chrome Dino", desc: "Endless running dinosaur", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/184.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/170.jpg" },
+  { name: "Dodge Ball", desc: "Dodgeball game I made (pretty fun)", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/401.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/171.jpg" },
+  { name: "Age of War 2", desc: "Evolution strategy game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/183.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/172.jpg" },
+  { name: "Slope", desc: "3D ball rolling game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/182.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/175.jpg" },
+  { name: "Sprinter", desc: "Track running simulation", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/fucker.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/176.jpg" },
+  { name: "Bitlife", desc: "Life simulation game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/180.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/178.jpg" },
+  { name: "Drift Hunters", desc: "Realistic drifting simulation", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/179.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/179.jpg" },
+  { name: "Cut The Rope", desc: "Physics puzzle game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/178.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/180.jpg" },
+  { name: "Sort The Court", desc: "Kingdom management game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/181.jpg" },
+  { name: "Tomb of the Mask", desc: "Arcade maze game", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/177.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/182.jpg" },
+  { name: "Wordle", desc: "Word guessing puzzle", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/176.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/183.jpg" },
+  { name: "Monkey Mart", desc: "Store management tycoon", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/175.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/184.jpg" },
+  { name: "Short Life", desc: "Quick racing challenges", url: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/games/174.html", image: "https://cdn.jsdelivr.net/gh/NoahsAmazingTutoringHelp/Noahs-Calculus-Tutor@master/images/185.jpg" },
+];
+
+
+(function() {
+  const container = document.getElementById('sections-container');
+  const sidebar = document.querySelector('.az-sidebar');
+  if (!container) return;
+
+  if (GAMES.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-secondary);text-align:center;padding:2rem;">No games loaded yet.</p>';
+    return;
+  }
+
+  // Sort alphabetically
+  GAMES.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+
+  // Group by first letter
+  const groups = {};
+  GAMES.forEach(g => {
+    const letter = g.name[0].toUpperCase().match(/[A-Z]/) ? g.name[0].toUpperCase() : '#';
+    if (!groups[letter]) groups[letter] = [];
+    groups[letter].push(g);
+  });
+
+  const letters = Object.keys(groups).sort();
+
+  // Build sidebar
+  if (sidebar) {
+    sidebar.innerHTML = '';
+    letters.forEach(letter => {
+      const a = document.createElement('a');
+      a.href = '#section-' + letter;
+      a.textContent = letter;
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.getElementById('section-' + letter)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      sidebar.appendChild(a);
+    });
+  }
+
+  // Build game grid
+  container.innerHTML = '';
+  letters.forEach(letter => {
+    const section = document.createElement('div');
+    section.className = 'letter-section';
+    section.id = 'section-' + letter;
+
+    const heading = document.createElement('h3');
+    heading.className = 'letter-heading';
+    heading.textContent = letter;
+    section.appendChild(heading);
+
+    const grid = document.createElement('div');
+    grid.className = 'games-grid';
+
+    groups[letter].forEach(game => {
+      const card = document.createElement('a');
+      card.className = 'game-card';
+      card.href = game.url;
+      card.target = '_blank';
+      card.dataset.name = game.name.toLowerCase();
+
+      const img = document.createElement('img');
+      img.className = 'game-thumb';
+      img.src = game.image;
+      img.alt = game.name;
+      img.loading = 'lazy';
+      img.onerror = function() { this.style.display = 'none'; };
+
+      const info = document.createElement('div');
+      info.className = 'game-info';
+
+      const title = document.createElement('span');
+      title.className = 'game-title';
+      title.textContent = game.name;
+
+      info.appendChild(title);
+      card.appendChild(img);
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    container.appendChild(section);
+  });
+
+  // Update count
+  const countEl = document.getElementById('game-count');
+  if (countEl) countEl.textContent = GAMES.length;
+})();
+
+</script>
+<script>
+/*
+ * Cobalt Game Search
+ * Live search filtering for the game library.
+ */
+
+(function cobaltSearch() {
+  const input = document.getElementById('searchInput');
+  if (!input) return;
+
+  input.addEventListener('input', function () {
+    const query = this.value.toLowerCase().trim();
+    const sections = document.querySelectorAll('.letter-section');
+
+    sections.forEach(section => {
+      const cards = section.querySelectorAll('.game-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const name = card.dataset.name || '';
+        const match = !query || name.includes(query);
+        card.style.display = match ? '' : 'none';
+        if (match) visibleCount++;
+      });
+
+      section.style.display = visibleCount > 0 ? '' : 'none';
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
