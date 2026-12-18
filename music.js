@@ -580,7 +580,43 @@ function trackRow(t, num, list, isCurrent) {
 }
 
 // ── inject music tab into nav ──
+const playerScript = document.currentScript.src;
+let playerTab;
+function openCobaltify() {
+  if (playerTab && !playerTab.closed) {
+    try {
+      if (playerTab.location.href === 'about:blank') {
+        playerTab.focus();
+        return;
+      }
+    } catch (_) { /* User navigated away. */ }
+  }
+  playerTab = window.open('about:blank', '_blank');
+  if (!playerTab) {
+    alert('Allow pop-ups for Cobalt, then click Music again.');
+    return;
+  }
+  const d = playerTab.document;
+  const base = new URL('.', playerScript).href.replaceAll('&','&amp;').replaceAll('"','&quot;');
+  const src = playerScript.replaceAll('&','&amp;').replaceAll('"','&quot;');
+  d.open();
+  d.write(`<!doctype html><html lang="en" data-cobaltify><head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <base href="${base}"><title>Cobaltify</title>
+    <link rel="icon" href="favicon.png">
+    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="music.css?v=1">
+    <style>.container.main{padding-top:40px;padding-bottom:130px}</style>
+    <script src="settings.js?v=5"></script>
+    </head><body><main class="container main"></main>
+    <script src="${src}"></script></body></html>`);
+  d.close();
+}
 function initMusic() {
+  if (document.documentElement.hasAttribute('data-cobaltify')) {
+    initPlayerPage();
+    return;
+  }
   const nav = document.querySelector('nav[aria-label="Sections"]');
   if (!nav) return;
   const btn = document.createElement('button');
@@ -590,12 +626,16 @@ function initMusic() {
   const donateBtn = nav.querySelector('[data-tab="donate"]');
   nav.insertBefore(btn, donateBtn);
 
-  btn.addEventListener('click', () => switchTab('music'));
+  btn.setAttribute('aria-label', 'Music (opens Cobaltify in a new tab)');
+  btn.addEventListener('click', openCobaltify);
+}
+
+function initPlayerPage() {
 
   const main = document.querySelector('.container.main');
   const donateSec = document.getElementById('sec-donate');
   const sec = document.createElement('div');
-  sec.className = 'section';
+  sec.className = 'section active';
   sec.id = 'sec-music';
   sec.innerHTML = `
     <p class="prompt"><span class="host">cobalt</span> :: <span class="path">~/music</span> &raquo; play</p>
