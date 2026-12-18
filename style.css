@@ -439,6 +439,60 @@ button.calc-h:hover { color: var(--accent); }
    ========================= */
 
 /* =========================
+   ANNOUNCEMENTS
+   ========================= */
+
+.announce-wrap { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.announce {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+}
+.announce-meta { display: flex; align-items: center; justify-content: space-between; gap: 1ch; margin-bottom: 4px; }
+.announce-author strong { color: #fff; }
+.announce-role { font-size: 12px; font-weight: bold; }
+.announce-date { color: var(--dim); font-size: 11px; }
+.announce-body { color: var(--fg); font-size: 13px; line-height: 1.5; }
+
+/* =========================
+   TAG FILTERS
+   ========================= */
+
+.tag-filters {
+    display: flex; gap: 0 1ch; flex-wrap: wrap;
+    padding: 6px 0 2px;
+    font-size: 13px;
+}
+
+/* =========================
+   SEARCH AUTOCOMPLETE
+   ========================= */
+
+.ugs-toolbar { position: relative; }
+.search-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: #111114;
+    border: 1px solid var(--line);
+    border-top: 0;
+    z-index: 30;
+    max-height: 280px;
+    overflow-y: auto;
+}
+.search-dropdown.open { display: block; }
+.search-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 12px;
+    color: var(--fg); font-size: 13px;
+    cursor: pointer;
+}
+.search-item:hover, .search-item.active { background: rgba(122, 162, 247, 0.1); color: var(--accent); }
+.search-item mark { background: none; color: var(--accent); font-weight: bold; }
+.search-item-tag { color: var(--dim); font-size: 11px; margin-left: auto; padding-left: 2ch; }
+
+/* =========================
    CUSTOM SCROLLBAR
    ========================= */
 
