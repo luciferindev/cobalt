@@ -151,8 +151,17 @@
 function switchTab(tab) {
   document.querySelectorAll('.nav-tab').forEach(l => l.classList.remove('active'));
   document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.getElementById('sec-' + tab).classList.add('active');
+  const cur = document.querySelector('.section.active');
+  const nxt = document.getElementById('sec-' + tab);
+  if (cur === nxt) return;
+  if (cur) {
+    cur.classList.add('fade-out');
+    setTimeout(() => { cur.classList.remove('active', 'fade-out', 'fade-in'); }, 200);
+  }
+  setTimeout(() => {
+    nxt.classList.add('active');
+    requestAnimationFrame(() => requestAnimationFrame(() => nxt.classList.add('fade-in')));
+  }, cur ? 120 : 0);
   if (tab === 'proxy') loadGust();
 }
 
@@ -223,5 +232,6 @@ document.getElementById('proxyReload').addEventListener('click', () => {
 })();
 </script>
 <script src="fx.js?v=5"></script>
+<script src="keyboard.js?v=5"></script>
 </body>
 </html>

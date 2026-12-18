@@ -113,8 +113,25 @@ nav { margin-top: 18px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 
    SECTIONS
    ========================= */
 
-.section { display: none; }
-.section.active { display: block; }
+.section {
+    display: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.section.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+.section.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+.section.fade-out {
+    opacity: 0;
+    transform: translateY(-6px);
+}
 
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .section-label { font-size: 16px; font-weight: normal; color: #fff; }
@@ -193,23 +210,35 @@ nav { margin-top: 18px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 
     background: var(--panel);
     border: 1px solid var(--line);
     color: var(--fg);
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-.game-card:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
+.game-card:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 4px 20px rgba(122, 162, 247, 0.15), 0 0 0 1px rgba(122, 162, 247, 0.08);
+}
+.game-card.kb-focus {
+    border-color: var(--accent);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 4px 20px rgba(122, 162, 247, 0.15), 0 0 0 1px rgba(122, 162, 247, 0.08);
+    outline: 1px dashed var(--accent);
+    outline-offset: 3px;
+}
 .game-thumb {
     width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
     border-bottom: 1px solid var(--line);
     filter: saturate(0.85) brightness(0.9);
-    transition: filter 0.2s ease;
+    transition: filter 0.25s ease, transform 0.25s ease;
 }
-.game-card:hover .game-thumb { filter: none; }
-.game-info { padding: 6px 9px 7px; }
+.game-card:hover .game-thumb, .game-card.kb-focus .game-thumb { filter: none; transform: scale(1.03); }
+.game-info { padding: 6px 9px 7px; overflow: hidden; }
 .game-title {
     display: block; font-size: 12.5px; line-height: 1.4;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .game-title::before { content: "./"; color: var(--dim); }
-.game-card:hover .game-title { color: var(--accent); }
+.game-card:hover .game-title, .game-card.kb-focus .game-title { color: var(--accent); }
 
 /* =========================
    PROXY
@@ -408,6 +437,27 @@ button.calc-h:hover { color: var(--accent); }
 /* =========================
    SETTINGS
    ========================= */
+
+/* =========================
+   CUSTOM SCROLLBAR
+   ========================= */
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a2e; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a40; }
+::-webkit-scrollbar-corner { background: transparent; }
+html { scrollbar-width: thin; scrollbar-color: #2a2a2e transparent; }
+
+/* keyboard navigation hint */
+.kb-hint {
+    position: fixed; bottom: 12px; right: 14px;
+    background: var(--panel); border: 1px solid var(--line);
+    color: var(--dim); font-size: 11px; padding: 4px 10px;
+    z-index: 40; opacity: 0; transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+.kb-hint.show { opacity: 1; }
 
 .no-snow #snow { display: none; }
 .set-row { display: flex; align-items: center; justify-content: space-between; gap: 2ch; padding: 9px 0; border-bottom: 1px dashed var(--line); flex-wrap: wrap; }
