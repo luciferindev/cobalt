@@ -11,7 +11,7 @@
     'b', 'a'
   ];
 
-  const DISPLAY = ['↑', '↑', '↓', '↓', '←', '→', '←', '→', 'B', 'A'];
+  const DISPLAY = ['·', '·', '·', '·', '·', '·', '·', '·', '·', '·'];
 
   /* ── build gate overlay ── */
   const gate = document.createElement('div');
