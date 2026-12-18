@@ -22,7 +22,6 @@
       <p class="kg-title">ACCESS RESTRICTED</p>
       <p class="kg-hint">enter the code to continue</p>
       <div class="kg-sequence" id="kgSeq"></div>
-      <p class="kg-sub">hint: ↑↑↓↓←→←→BA</p>
     </div>
   `;
   document.body.prepend(gate);
@@ -106,11 +105,6 @@
       25%      { transform: translateX(-4px); }
       75%      { transform: translateX(4px); }
     }
-    .kg-sub {
-      color: #444; font-size: .7rem;
-      margin: 0;
-      letter-spacing: 1px;
-    }
     #konami-gate.unlocked {
       animation: kgUnlock .6s ease forwards;
     }
@@ -176,6 +170,8 @@
     setTimeout(() => {
       gate.classList.add('unlocked');
       document.body.style.overflow = '';
+      /* signal the loader that the gate is done */
+      window.__cobaltGateOpen = true;
       setTimeout(() => {
         gate.remove();
         style.remove();

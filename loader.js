@@ -159,9 +159,21 @@
     }
   }
 
+  /* hide loader until the konami gate is cleared */
+  overlay.style.display = 'none';
+
+  function waitForGate() {
+    if (window.__cobaltGateOpen) {
+      overlay.style.display = '';
+      waitForGames();
+    } else {
+      setTimeout(waitForGate, 50);
+    }
+  }
+
   if (document.readyState === 'loading') {
-    window.addEventListener('DOMContentLoaded', () => setTimeout(waitForGames, 30));
+    window.addEventListener('DOMContentLoaded', () => setTimeout(waitForGate, 30));
   } else {
-    waitForGames();
+    waitForGate();
   }
 })();
