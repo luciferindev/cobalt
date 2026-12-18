@@ -1,4 +1,5 @@
 const GAMES = [
+  { name: "Eaglercraft", desc: "Minecraft Java Edition running in the browser — singleplayer, multiplayer, mods and all.", url: "https://files.catbox.moe/40745k.html", image: "images/eaglercraft.png" },
   { name: "Deltarune (fixed)", desc: "A journey continues in the latest chapters of Deltarun, explore new areas and face new challenges with Kris and friends", url: "games/340.html", image: "images/341.jpg" },
   { name: "Keep Talking And Nobody Explodes", desc: "A cooperative puzzle game where one player is the device and the others are trying to defuse it.", url: "games/498.html", image: "images/498.jpg" },
   { name: "Table Tennis WorldTour", desc: "A realistic table tennis simulation game.", url: "games/497.html", image: "images/497.jpg" },
