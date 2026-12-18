@@ -1,27 +1,26 @@
 /* ═══════════════════════════════════
    cobalt music player
+   YouTube IFrame Player API + Worker search
    ═══════════════════════════════════ */
 
 // ── config ──
-// Set this to your deployed Cloudflare Worker URL
 const MUSIC_API = 'https://cobalt-music.fzzy593.workers.dev';
 
 // ── state ──
 const MusicPlayer = {
-  audio: new Audio(),
-  ctx: null,          // AudioContext
-  analyser: null,
-  gainNode: null,
-  sourceNode: null,
+  ytPlayer: null,       // YouTube IFrame player instance
+  ytReady: false,       // IFrame API loaded & player ready
   queue: [],
   queueIdx: -1,
   liked: JSON.parse(localStorage.getItem('cobalt.music.liked') || '[]'),
   recent: JSON.parse(localStorage.getItem('cobalt.music.recent') || '[]'),
   shuffle: false,
   repeat: 'off', // off | one | all
-  volume: parseFloat(localStorage.getItem('cobalt.music.vol') || '0.8'),
+  volume: parseFloat(localStorage.getItem('cobalt.music.vol') || '80'), // 0-100 for YT API
   playing: false,
   currentTrack: null,
+  _progressInterval: null,
+  _vizInterval: null,
 };
 
 // ── icons (inline SVG) ──
@@ -69,50 +68,124 @@ function addRecent(track) {
   saveRecent();
 }
 
+// ── YouTube IFrame API loading ──
+function loadYouTubeAPI() {
+  return new Promise((resolve) => {
+    if (window.YT && window.YT.Player) { resolve(); return; }
+    // YouTube IFrame API calls this global when ready
+    window.onYouTubeIframeAPIReady = () => resolve();
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  });
+}
+
+function createYTPlayer() {
+  return new Promise((resolve) => {
+    // hidden container for the YT player
+    let wrap = document.getElementById('ytPlayerWrap');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'ytPlayerWrap';
+      wrap.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none;';
+      document.body.appendChild(wrap);
+      const el = document.createElement('div');
+      el.id = 'ytPlayer';
+      wrap.appendChild(el);
+    }
+
+    MusicPlayer.ytPlayer = new YT.Player('ytPlayer', {
+      height: '1',
+      width: '1',
+      playerVars: {
+        autoplay: 0,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        modestbranding: 1,
+        rel: 0,
+        playsinline: 1,
+      },
+      events: {
+        onReady: () => {
+          MusicPlayer.ytReady = true;
+          MusicPlayer.ytPlayer.setVolume(MusicPlayer.volume);
+          resolve();
+        },
+        onStateChange: onYTStateChange,
+        onError: onYTError,
+      },
+    });
+  });
+}
+
+function onYTStateChange(event) {
+  const state = event.data;
+  // YT.PlayerState: ENDED=0, PLAYING=1, PAUSED=2, BUFFERING=3, CUED=5
+  if (state === YT.PlayerState.PLAYING) {
+    MusicPlayer.playing = true;
+    updateBar();
+    startProgressPolling();
+    startViz();
+  } else if (state === YT.PlayerState.PAUSED) {
+    MusicPlayer.playing = false;
+    updateBar();
+    stopProgressPolling();
+  } else if (state === YT.PlayerState.ENDED) {
+    MusicPlayer.playing = false;
+    stopProgressPolling();
+    playNext();
+  }
+}
+
+function onYTError(event) {
+  // 2=invalid id, 5=html5 error, 100=not found, 101/150=not embeddable
+  console.warn('YT player error:', event.data);
+  // try next track
+  if (MusicPlayer.queue.length > 1) playNext();
+}
+
+// ── progress polling (YT IFrame has no timeupdate event) ──
+function startProgressPolling() {
+  stopProgressPolling();
+  MusicPlayer._progressInterval = setInterval(updateProgress, 500);
+}
+
+function stopProgressPolling() {
+  if (MusicPlayer._progressInterval) {
+    clearInterval(MusicPlayer._progressInterval);
+    MusicPlayer._progressInterval = null;
+  }
+}
+
 // ── API calls ──
 async function musicSearch(q) {
   const r = await fetch(MUSIC_API + '/search?q=' + encodeURIComponent(q));
   if (!r.ok) throw new Error('Search failed');
   const data = await r.json();
-  // Worker returns { results: [...] } or flat array
   return Array.isArray(data) ? data : (data.results || []);
 }
 
-async function musicStreamUrl(id) {
-  return MUSIC_API + '/stream/' + encodeURIComponent(id);
-}
-
-// ── audio setup ──
-function ensureAudioContext() {
-  if (MusicPlayer.ctx) return;
-  MusicPlayer.ctx = new (window.AudioContext || window.webkitAudioContext)();
-  MusicPlayer.analyser = MusicPlayer.ctx.createAnalyser();
-  MusicPlayer.analyser.fftSize = 64;
-  MusicPlayer.gainNode = MusicPlayer.ctx.createGain();
-  MusicPlayer.sourceNode = MusicPlayer.ctx.createMediaElementSource(MusicPlayer.audio);
-  MusicPlayer.sourceNode.connect(MusicPlayer.gainNode);
-  MusicPlayer.gainNode.connect(MusicPlayer.analyser);
-  MusicPlayer.analyser.connect(MusicPlayer.ctx.destination);
-  MusicPlayer.gainNode.gain.value = MusicPlayer.volume;
-}
-
 // ── playback ──
+async function ensurePlayer() {
+  if (MusicPlayer.ytReady) return;
+  await loadYouTubeAPI();
+  await createYTPlayer();
+}
+
 async function playTrack(track, addToQueue) {
-  ensureAudioContext();
-  if (MusicPlayer.ctx.state === 'suspended') MusicPlayer.ctx.resume();
+  await ensurePlayer();
 
   MusicPlayer.currentTrack = track;
   MusicPlayer.playing = true;
 
-  const url = await musicStreamUrl(track.id);
-  MusicPlayer.audio.src = url;
-  MusicPlayer.audio.volume = MusicPlayer.volume;
-  MusicPlayer.audio.play().catch(() => {});
+  // load video by ID — audio plays from the YT embed
+  MusicPlayer.ytPlayer.loadVideoById(track.id);
+  MusicPlayer.ytPlayer.setVolume(MusicPlayer.volume);
 
   addRecent(track);
 
   if (addToQueue !== false) {
-    // if not already in queue at current position, add
     if (MusicPlayer.queueIdx < 0 || MusicPlayer.queue[MusicPlayer.queueIdx]?.id !== track.id) {
       MusicPlayer.queue.push(track);
       MusicPlayer.queueIdx = MusicPlayer.queue.length - 1;
@@ -122,28 +195,23 @@ async function playTrack(track, addToQueue) {
   showBar();
   updateBar();
   renderMusicTab();
-  startViz();
 }
 
 function togglePlay() {
-  if (!MusicPlayer.currentTrack) return;
-  if (MusicPlayer.audio.paused) {
-    ensureAudioContext();
-    if (MusicPlayer.ctx.state === 'suspended') MusicPlayer.ctx.resume();
-    MusicPlayer.audio.play().catch(() => {});
-    MusicPlayer.playing = true;
+  if (!MusicPlayer.currentTrack || !MusicPlayer.ytReady) return;
+  const state = MusicPlayer.ytPlayer.getPlayerState();
+  if (state === YT.PlayerState.PLAYING) {
+    MusicPlayer.ytPlayer.pauseVideo();
   } else {
-    MusicPlayer.audio.pause();
-    MusicPlayer.playing = false;
+    MusicPlayer.ytPlayer.playVideo();
   }
-  updateBar();
 }
 
 function playNext() {
   if (MusicPlayer.queue.length === 0) return;
   if (MusicPlayer.repeat === 'one') {
-    MusicPlayer.audio.currentTime = 0;
-    MusicPlayer.audio.play().catch(() => {});
+    MusicPlayer.ytPlayer.seekTo(0);
+    MusicPlayer.ytPlayer.playVideo();
     return;
   }
   let next;
@@ -161,8 +229,8 @@ function playNext() {
 }
 
 function playPrev() {
-  if (MusicPlayer.audio.currentTime > 3) {
-    MusicPlayer.audio.currentTime = 0;
+  if (MusicPlayer.ytReady && MusicPlayer.ytPlayer.getCurrentTime() > 3) {
+    MusicPlayer.ytPlayer.seekTo(0);
     return;
   }
   if (MusicPlayer.queue.length === 0) return;
@@ -182,8 +250,8 @@ function createBar() {
     <div class="mb-track">
       <img class="mb-thumb" id="mbThumb" src="" alt="">
       <div class="mb-info">
-        <div class="mb-title" id="mbTitle">—</div>
-        <div class="mb-artist" id="mbArtist">—</div>
+        <div class="mb-title" id="mbTitle">&mdash;</div>
+        <div class="mb-artist" id="mbArtist">&mdash;</div>
       </div>
     </div>
     <div class="mb-controls">
@@ -234,9 +302,11 @@ function createBar() {
   // seek
   const seek = document.getElementById('mbSeek');
   seek.addEventListener('click', (e) => {
+    if (!MusicPlayer.ytReady) return;
     const r = seek.getBoundingClientRect();
     const pct = (e.clientX - r.left) / r.width;
-    if (MusicPlayer.audio.duration) MusicPlayer.audio.currentTime = pct * MusicPlayer.audio.duration;
+    const dur = MusicPlayer.ytPlayer.getDuration();
+    if (dur) MusicPlayer.ytPlayer.seekTo(pct * dur, true);
   });
 
   // volume
@@ -244,21 +314,13 @@ function createBar() {
   vol.addEventListener('click', (e) => {
     const r = vol.getBoundingClientRect();
     const pct = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-    MusicPlayer.volume = pct;
-    MusicPlayer.audio.volume = pct;
-    if (MusicPlayer.gainNode) MusicPlayer.gainNode.gain.value = pct;
+    MusicPlayer.volume = Math.round(pct * 100);
+    if (MusicPlayer.ytReady) MusicPlayer.ytPlayer.setVolume(MusicPlayer.volume);
     document.getElementById('mbVolFill').style.width = (pct * 100) + '%';
     saveVol();
   });
 
-  document.getElementById('mbVolFill').style.width = (MusicPlayer.volume * 100) + '%';
-
-  // audio events
-  MusicPlayer.audio.addEventListener('timeupdate', updateProgress);
-  MusicPlayer.audio.addEventListener('ended', playNext);
-  MusicPlayer.audio.addEventListener('loadedmetadata', () => {
-    document.getElementById('mbTimeDur').textContent = fmt(MusicPlayer.audio.duration);
-  });
+  document.getElementById('mbVolFill').style.width = (MusicPlayer.volume) + '%';
 }
 
 function showBar() {
@@ -286,14 +348,19 @@ function updateBarLike() {
 }
 
 function updateProgress() {
-  const a = MusicPlayer.audio;
-  document.getElementById('mbTimeNow').textContent = fmt(a.currentTime);
-  if (a.duration) {
-    document.getElementById('mbSeekFill').style.width = ((a.currentTime / a.duration) * 100) + '%';
-  }
+  if (!MusicPlayer.ytReady) return;
+  try {
+    const cur = MusicPlayer.ytPlayer.getCurrentTime() || 0;
+    const dur = MusicPlayer.ytPlayer.getDuration() || 0;
+    document.getElementById('mbTimeNow').textContent = fmt(cur);
+    document.getElementById('mbTimeDur').textContent = fmt(dur);
+    if (dur > 0) {
+      document.getElementById('mbSeekFill').style.width = ((cur / dur) * 100) + '%';
+    }
+  } catch (e) { /* player might not be ready */ }
 }
 
-// ── visualizer ──
+// ── visualizer (simulated — YT IFrame doesn't expose raw audio) ──
 let vizRAF = null;
 function startViz() {
   if (vizRAF) return;
@@ -301,22 +368,29 @@ function startViz() {
   if (!canvas) return;
   const c = canvas.getContext('2d');
   const w = 32, h = 32;
+  const bars = 8;
+  const barValues = new Float32Array(bars);
 
   function draw() {
     vizRAF = requestAnimationFrame(draw);
-    if (!MusicPlayer.analyser || !MusicPlayer.playing) {
-      c.clearRect(0, 0, w, h);
-      return;
+
+    if (!MusicPlayer.playing) {
+      // fade out
+      for (let i = 0; i < bars; i++) barValues[i] *= 0.85;
+    } else {
+      // simulate frequency bars with randomized bounce
+      for (let i = 0; i < bars; i++) {
+        const target = 0.3 + Math.random() * 0.7;
+        barValues[i] += (target - barValues[i]) * 0.3;
+      }
     }
-    const data = new Uint8Array(MusicPlayer.analyser.frequencyBinCount);
-    MusicPlayer.analyser.getByteFrequencyData(data);
+
     c.clearRect(0, 0, w, h);
-    const bars = 8;
     const bw = (w / bars) - 1;
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     for (let i = 0; i < bars; i++) {
-      const v = data[i + 2] / 255;
-      const bh = v * h * 0.85;
-      c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+      const bh = barValues[i] * h * 0.85;
+      c.fillStyle = accent;
       c.fillRect(i * (bw + 1), h - bh, bw, bh);
     }
   }
@@ -341,11 +415,9 @@ function createSearchOverlay() {
   `;
   document.body.appendChild(ov);
 
-  // close on bg click
   ov.addEventListener('click', (e) => { if (e.target === ov) closeSearch(); });
   document.getElementById('musicSearchClose').addEventListener('click', closeSearch);
 
-  // search input
   let timer;
   document.getElementById('musicSearchInput').addEventListener('input', (e) => {
     clearTimeout(timer);
@@ -355,7 +427,6 @@ function createSearchOverlay() {
     timer = setTimeout(() => doSearch(q), 400);
   });
 
-  // esc to close
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && ov.classList.contains('open')) closeSearch();
   });
@@ -401,7 +472,6 @@ async function doSearch(q) {
           duration: parseInt(el.dataset.dur) || 0,
           thumbnail: el.dataset.thumb,
         };
-        // replace queue with search results, play this one
         MusicPlayer.queue = Array.from(results.querySelectorAll('.music-result-item')).map(r => ({
           id: r.dataset.id, name: r.dataset.name, artist: r.dataset.artist,
           duration: parseInt(r.dataset.dur) || 0, thumbnail: r.dataset.thumb,
@@ -430,7 +500,7 @@ function renderMusicTab() {
 
   const likedHTML = MusicPlayer.liked.length
     ? MusicPlayer.liked.map((t, i) => trackRow(t, i + 1, 'liked')).join('')
-    : '<div class="music-empty">no liked songs yet — search and ♥ tracks you enjoy</div>';
+    : '<div class="music-empty">no liked songs yet — search and &hearts; tracks you enjoy</div>';
 
   const recentHTML = MusicPlayer.recent.length
     ? MusicPlayer.recent.slice(0, 20).map((t, i) => trackRow(t, i + 1, 'recent')).join('')
@@ -447,7 +517,7 @@ function renderMusicTab() {
     </div>
 
     <div>
-      <div class="music-section-label">♥ liked songs (${MusicPlayer.liked.length})</div>
+      <div class="music-section-label">&hearts; liked songs (${MusicPlayer.liked.length})</div>
       <div class="music-liked-list">${likedHTML}</div>
     </div>
 
@@ -464,7 +534,6 @@ function renderMusicTab() {
 
   document.getElementById('musicQuickSearch').addEventListener('click', openSearch);
 
-  // wire up track rows
   sec.querySelectorAll('.music-track-row').forEach(row => {
     row.addEventListener('click', (e) => {
       if (e.target.closest('.mtr-action-btn')) return;
@@ -510,27 +579,24 @@ function trackRow(t, num, list, isCurrent) {
 
 // ── inject music tab into nav ──
 function initMusic() {
-  // add nav tab
   const nav = document.querySelector('nav[aria-label="Sections"]');
   if (!nav) return;
   const btn = document.createElement('button');
   btn.className = 'nav-tab';
   btn.dataset.tab = 'music';
   btn.textContent = 'music';
-  // insert before donate
   const donateBtn = nav.querySelector('[data-tab="donate"]');
   nav.insertBefore(btn, donateBtn);
 
   btn.addEventListener('click', () => switchTab('music'));
 
-  // add section
   const main = document.querySelector('.container.main');
   const donateSec = document.getElementById('sec-donate');
   const sec = document.createElement('div');
   sec.className = 'section';
   sec.id = 'sec-music';
   sec.innerHTML = `
-    <p class="prompt"><span class="host">cobalt</span> :: <span class="path">~/music</span> » play</p>
+    <p class="prompt"><span class="host">cobalt</span> :: <span class="path">~/music</span> &raquo; play</p>
     <div class="section-head">
       <div class="section-label">Music Player</div>
     </div>
