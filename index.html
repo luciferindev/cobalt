@@ -12,21 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="music.css?v=1">
 </head>
 <body>
-<div id="intro" aria-hidden="true" style="position:fixed;inset:0;z-index:2147483647;background:#08090c">
-  <iframe title="Intro" sandbox="allow-scripts" tabindex="-1" referrerpolicy="no-referrer"
-    style="display:block;border:0;width:100%;height:100%;pointer-events:none"></iframe>
-</div>
-<script>
-(() => {
-  const splashURL = "https://www.ixl.com";
-  const intro = document.getElementById("intro");
-  setTimeout(() => intro.remove(), 2000);
-  intro.querySelector("iframe").src = splashURL;
-})();
-</script>
 
 <div class="container">
 <header>
@@ -158,7 +145,7 @@
 
       <details class="faq-item">
         <summary>What is cobalt?</summary>
-        <p>cobalt is a free, open-source entertainment hub featuring 440+ browser games, a built-in web proxy (GUST), utility apps, and a music player — all with zero ads, zero tracking, and no account required.</p>
+        <p>cobalt is a free, open-source entertainment hub featuring 440+ browser games, a built-in web proxy (GUST), and utility apps — all with zero ads, zero tracking, and no account required.</p>
       </details>
 
       <details class="faq-item">
@@ -171,10 +158,6 @@
         <p>GUST (General Unblocker Service Tool) is a service-worker-less web proxy built into cobalt. It lets you browse websites through the browser tab without leaving the page. It doesn't use service workers, which makes it lighter and harder to detect than most proxies.</p>
       </details>
 
-      <details class="faq-item">
-        <summary>How does Cobaltify (the music player) work?</summary>
-        <p>Cobaltify searches for music through a custom backend API hosted on Cloudflare Workers. When you pick a track, it plays using YouTube's official embed player running in your browser. Your liked songs, queue, and recently played are all saved locally — nothing leaves your device.</p>
-      </details>
 
       <details class="faq-item">
         <summary>Does cobalt track me or collect data?</summary>
@@ -297,7 +280,6 @@ document.getElementById('proxyReload').addEventListener('click', () => {
   });
 })();
 </script>
-<script src="music.js?v=1"></script>
 <script src="cursor.js?v=1"></script>
 <script src="fx.js?v=5"></script>
 <script src="keyboard.js?v=5"></script>
