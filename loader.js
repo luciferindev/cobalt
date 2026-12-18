@@ -9,23 +9,7 @@
   overlay.id = 'cobalt-loader';
   overlay.innerHTML = `
     <div class="ld-spin-wrap">
-      <pre class="ld-ascii" id="ldAscii">
-╔═══════════════════════════════╗
-║                               ║
-║   <span class="ld-dim">27</span>                          ║
-║                               ║
-║                               ║
-║          <span class="ld-bright">██████╗</span>              ║
-║         <span class="ld-bright">██╔════╝ ╔══════╗</span>     ║
-║         <span class="ld-bright">██║      ║      ║</span>     ║
-║         <span class="ld-bright">██║      ║      ║</span>     ║
-║         <span class="ld-bright">╚██████╗ ╚══════╝</span>     ║
-║          <span class="ld-bright">╚═════╝</span>              ║
-║                               ║
-║         <span class="ld-sub">C o b a l t</span>           ║
-║           <span class="ld-dim">55.93</span>               ║
-║                               ║
-╚═══════════════════════════════╝</pre>
+      <img class="ld-logo" src="assets/logo.png" alt="Cobalt">
     </div>
     <div class="ld-bar-wrap">
       <div class="ld-bar-track">
@@ -55,20 +39,12 @@
       perspective: 600px;
       margin-bottom: 32px;
     }
-    .ld-ascii {
-      font-size: clamp(8px, 1.6vw, 14px);
-      line-height: 1.2;
-      letter-spacing: 0.05em;
-      text-align: center;
-      color: #3b82f6;
-      animation: ld-rotate 4s ease-in-out infinite;
+    .ld-logo {
+      width: clamp(80px, 18vw, 140px);
+      height: auto;
+      animation: ld-rotate 3s ease-in-out infinite;
       transform-style: preserve-3d;
-      backface-visibility: hidden;
-      white-space: pre;
     }
-    .ld-bright { color: #fff; }
-    .ld-dim { color: #6b7280; }
-    .ld-sub { color: #94a3b8; letter-spacing: 0.2em; }
     @keyframes ld-rotate {
       0%   { transform: rotateY(0deg); }
       25%  { transform: rotateY(35deg); }
