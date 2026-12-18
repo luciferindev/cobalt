@@ -4,7 +4,7 @@
 
 // ── config ──
 // Set this to your deployed Cloudflare Worker URL
-const MUSIC_API = 'https://cobalt-music.YOUR_WORKER.workers.dev';
+const MUSIC_API = 'https://cobalt-music.fzzy593.workers.dev';
 
 // ── state ──
 const MusicPlayer = {
@@ -73,7 +73,9 @@ function addRecent(track) {
 async function musicSearch(q) {
   const r = await fetch(MUSIC_API + '/search?q=' + encodeURIComponent(q));
   if (!r.ok) throw new Error('Search failed');
-  return r.json();
+  const data = await r.json();
+  // Worker returns { results: [...] } or flat array
+  return Array.isArray(data) ? data : (data.results || []);
 }
 
 async function musicStreamUrl(id) {
