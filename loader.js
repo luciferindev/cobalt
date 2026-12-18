@@ -1,30 +1,19 @@
 /* ═══ cobalt loader ═══
-   Preloads game thumbnails + core assets with ASCII loading screen */
+   Preloads game thumbnails + core assets with spinning ASCII logo */
 
 (function () {
   'use strict';
 
-  /* ── ASCII logo ── */
-  const ASCII_LOGO = `
-  ╭────────────────────────╮
-  │ 27                     │
-  │                        │
-  │        ██████╗         │
-  │       ██╔════╝ ╔══╗    │
-  │       ██║      ║  ║    │
-  │       ██║      ║  ║    │
-  │       ╚██████╗ ╚══╝    │
-  │        ╚═════╝         │
-  │                        │
-  │        Cobalt          │
-  │        55.93           │
-  ╰────────────────────────╯`.trim();
+  /* ── character ramp (dark → bright) ── */
+  const RAMP = ' .,:;i1tfLCG08@';
 
   /* ── build DOM ── */
   const overlay = document.createElement('div');
   overlay.id = 'cobalt-loader';
   overlay.innerHTML = `
-    <pre class="ld-logo">${ASCII_LOGO}</pre>
+    <div class="ld-spin-wrap">
+      <pre class="ld-ascii" id="ldAscii"></pre>
+    </div>
     <div class="ld-bar-wrap">
       <div class="ld-bar-track">
         <div class="ld-bar-fill" id="ldFill"></div>
@@ -48,14 +37,29 @@
       transition: opacity .4s ease;
     }
     #cobalt-loader.done { opacity: 0; pointer-events: none; }
-    .ld-logo {
-      color: #3b82f6;
-      font-size: clamp(6px, 1.6vw, 14px);
-      line-height: 1.15;
-      text-align: center;
-      margin-bottom: 36px;
-      text-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+
+    .ld-spin-wrap {
+      perspective: 600px;
+      margin-bottom: 32px;
     }
+    .ld-ascii {
+      font-size: clamp(5px, 1.1vw, 9px);
+      line-height: 1.05;
+      letter-spacing: 0.05em;
+      text-align: center;
+      animation: ld-rotate 4s ease-in-out infinite;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      white-space: pre;
+    }
+    @keyframes ld-rotate {
+      0%   { transform: rotateY(0deg); }
+      25%  { transform: rotateY(35deg); }
+      50%  { transform: rotateY(0deg); }
+      75%  { transform: rotateY(-35deg); }
+      100% { transform: rotateY(0deg); }
+    }
+
     .ld-bar-wrap {
       width: min(560px, 80vw);
       position: relative;
@@ -97,6 +101,63 @@
   `;
   document.head.appendChild(style);
 
+  /* ── convert image to colored ASCII ── */
+  function imageToAscii(img, cols) {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const aspect = img.height / img.width;
+    /* font chars are ~2x tall as wide, compensate */
+    const rows = Math.round(cols * aspect * 0.48);
+    canvas.width = cols;
+    canvas.height = rows;
+    ctx.drawImage(img, 0, 0, cols, rows);
+    const data = ctx.getImageData(0, 0, cols, rows).data;
+
+    let html = '';
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const idx = (y * cols + x) * 4;
+        const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
+        if (a < 30) {
+          html += ' ';
+          continue;
+        }
+        const brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        const ci = Math.floor(brightness * (RAMP.length - 1));
+        const ch = RAMP[ci] || ' ';
+        if (brightness < 0.08) {
+          html += ' ';
+        } else {
+          html += '<span style="color:rgb(' + r + ',' + g + ',' + b + ')">' + ch + '</span>';
+        }
+      }
+      html += '\n';
+    }
+    return html;
+  }
+
+  /* ── load logo and render ASCII ── */
+  const asciiEl = document.getElementById('ldAscii');
+  const logoImg = new Image();
+  logoImg.crossOrigin = 'anonymous';
+  logoImg.onload = function () {
+    const cols = Math.min(70, Math.floor(window.innerWidth / 8));
+    asciiEl.innerHTML = imageToAscii(logoImg, cols);
+  };
+  logoImg.onerror = function () {
+    /* fallback if logo can't load */
+    asciiEl.textContent =
+      '  ╭──────────────────────╮\n' +
+      '  │ 27                   │\n' +
+      '  │                      │\n' +
+      '  │        Co            │\n' +
+      '  │                      │\n' +
+      '  │      Cobalt          │\n' +
+      '  │      55.93           │\n' +
+      '  ╰──────────────────────╯';
+  };
+  logoImg.src = 'assets/logo.png';
+
   /* ── preload logic ── */
   const fill = document.getElementById('ldFill');
   const pct = document.getElementById('ldPct');
@@ -105,24 +166,20 @@
 
   function dismiss() {
     overlay.classList.add('done');
-    setTimeout(() => overlay.remove(), 500);
-    style.remove();
+    setTimeout(() => { overlay.remove(); style.remove(); }, 500);
   }
 
   skipBtn.addEventListener('click', dismiss);
 
   function run() {
-    /* gather all assets to preload */
     const assets = [];
 
     /* core site assets */
-    ['assets/logo.png', 'favicon.png', 'apple-touch-icon.png', 'bg.jpg'].forEach(a => assets.push(a));
+    ['favicon.png', 'apple-touch-icon.png', 'bg.jpg'].forEach(a => assets.push(a));
 
     /* game thumbnails */
     if (typeof GAMES !== 'undefined') {
-      GAMES.forEach(g => {
-        if (g.image) assets.push(g.image);
-      });
+      GAMES.forEach(g => { if (g.image) assets.push(g.image); });
     }
 
     if (!assets.length) { dismiss(); return; }
