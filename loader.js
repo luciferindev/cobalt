@@ -4,15 +4,28 @@
 (function () {
   'use strict';
 
-  /* ── character ramp (dark → bright) ── */
-  const RAMP = ' .,:;i1tfLCG08@';
-
   /* ── build DOM ── */
   const overlay = document.createElement('div');
   overlay.id = 'cobalt-loader';
   overlay.innerHTML = `
     <div class="ld-spin-wrap">
-      <pre class="ld-ascii" id="ldAscii"></pre>
+      <pre class="ld-ascii" id="ldAscii">
+╔═══════════════════════════════╗
+║                               ║
+║   <span class="ld-dim">27</span>                          ║
+║                               ║
+║                               ║
+║          <span class="ld-bright">██████╗</span>              ║
+║         <span class="ld-bright">██╔════╝ ╔══════╗</span>     ║
+║         <span class="ld-bright">██║      ║      ║</span>     ║
+║         <span class="ld-bright">██║      ║      ║</span>     ║
+║         <span class="ld-bright">╚██████╗ ╚══════╝</span>     ║
+║          <span class="ld-bright">╚═════╝</span>              ║
+║                               ║
+║         <span class="ld-sub">C o b a l t</span>           ║
+║           <span class="ld-dim">55.93</span>               ║
+║                               ║
+╚═══════════════════════════════╝</pre>
     </div>
     <div class="ld-bar-wrap">
       <div class="ld-bar-track">
@@ -43,15 +56,19 @@
       margin-bottom: 32px;
     }
     .ld-ascii {
-      font-size: clamp(5px, 1.1vw, 9px);
-      line-height: 1.05;
+      font-size: clamp(8px, 1.6vw, 14px);
+      line-height: 1.2;
       letter-spacing: 0.05em;
       text-align: center;
+      color: #3b82f6;
       animation: ld-rotate 4s ease-in-out infinite;
       transform-style: preserve-3d;
       backface-visibility: hidden;
       white-space: pre;
     }
+    .ld-bright { color: #fff; }
+    .ld-dim { color: #6b7280; }
+    .ld-sub { color: #94a3b8; letter-spacing: 0.2em; }
     @keyframes ld-rotate {
       0%   { transform: rotateY(0deg); }
       25%  { transform: rotateY(35deg); }
@@ -100,63 +117,6 @@
     }
   `;
   document.head.appendChild(style);
-
-  /* ── convert image to colored ASCII ── */
-  function imageToAscii(img, cols) {
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    const aspect = img.height / img.width;
-    /* font chars are ~2x tall as wide, compensate */
-    const rows = Math.round(cols * aspect * 0.48);
-    canvas.width = cols;
-    canvas.height = rows;
-    ctx.drawImage(img, 0, 0, cols, rows);
-    const data = ctx.getImageData(0, 0, cols, rows).data;
-
-    let html = '';
-    for (let y = 0; y < rows; y++) {
-      for (let x = 0; x < cols; x++) {
-        const idx = (y * cols + x) * 4;
-        const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
-        if (a < 30) {
-          html += ' ';
-          continue;
-        }
-        const brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        const ci = Math.floor(brightness * (RAMP.length - 1));
-        const ch = RAMP[ci] || ' ';
-        if (brightness < 0.08) {
-          html += ' ';
-        } else {
-          html += '<span style="color:rgb(' + r + ',' + g + ',' + b + ')">' + ch + '</span>';
-        }
-      }
-      html += '\n';
-    }
-    return html;
-  }
-
-  /* ── load logo and render ASCII ── */
-  const asciiEl = document.getElementById('ldAscii');
-  const logoImg = new Image();
-  logoImg.crossOrigin = 'anonymous';
-  logoImg.onload = function () {
-    const cols = Math.min(70, Math.floor(window.innerWidth / 8));
-    asciiEl.innerHTML = imageToAscii(logoImg, cols);
-  };
-  logoImg.onerror = function () {
-    /* fallback if logo can't load */
-    asciiEl.textContent =
-      '  ╭──────────────────────╮\n' +
-      '  │ 27                   │\n' +
-      '  │                      │\n' +
-      '  │        Co            │\n' +
-      '  │                      │\n' +
-      '  │      Cobalt          │\n' +
-      '  │      55.93           │\n' +
-      '  ╰──────────────────────╯';
-  };
-  logoImg.src = 'assets/logo.png';
 
   /* ── preload logic ── */
   const fill = document.getElementById('ldFill');
