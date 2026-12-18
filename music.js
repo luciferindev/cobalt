@@ -338,6 +338,8 @@ function updateBar() {
   if (t.thumbnail) thumb.src = t.thumbnail;
   else thumb.src = '';
   document.getElementById('mbPlay').innerHTML = MusicPlayer.playing ? ICO.pause : ICO.play;
+  const bar = document.getElementById('musicBar');
+  if (bar) bar.classList.toggle('playing', MusicPlayer.playing);
   updateBarLike();
 }
 
