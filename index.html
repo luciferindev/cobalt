@@ -37,6 +37,7 @@
         <button class="nav-tab" data-tab="proxy">browser</button>
         <button class="nav-tab" data-tab="apps">apps</button>
         <button class="nav-tab" data-tab="donate">donate</button>
+        <button class="nav-tab" data-tab="faq">faq</button>
         <button class="nav-tab" data-tab="settings">settings</button>
     </nav>
 </header>
@@ -133,6 +134,57 @@
         <code class="don-addr"><a href="mailto:loai443@protonmail.com">loai443@protonmail.com</a></code>
         <button type="button" class="pill" data-copy="loai443@protonmail.com">copy</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ═══ FAQ ═══ -->
+  <div class="section" id="sec-faq">
+    <p class="prompt"><span class="host">cobalt</span> :: <span class="path">~/faq</span> &raquo; cat README</p>
+    <div class="section-head">
+      <div class="section-label">Frequently Asked Questions</div>
+    </div>
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary>What is cobalt?</summary>
+        <p>cobalt is a free, open-source entertainment hub featuring 440+ browser games, a built-in web proxy (GUST), utility apps, and a music player — all with zero ads, zero tracking, and no account required.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do the games work?</summary>
+        <p>Every game runs directly in your browser — no downloads or installs needed. Click any game card and it opens in a new tab. By default, games launch in an about:blank tab so they're harder to detect. You can toggle this behavior in settings.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What is GUST?</summary>
+        <p>GUST (General Unblocker Service Tool) is a service-worker-less web proxy built into cobalt. It lets you browse websites through the browser tab without leaving the page. It doesn't use service workers, which makes it lighter and harder to detect than most proxies.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How does Cobaltify (the music player) work?</summary>
+        <p>Cobaltify searches for music through a custom backend API hosted on Cloudflare Workers. When you pick a track, it plays using YouTube's official embed player running in your browser. Your liked songs, queue, and recently played are all saved locally — nothing leaves your device.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does cobalt track me or collect data?</summary>
+        <p>No. cobalt has zero analytics, zero cookies, and zero server-side logging. Your favorites, settings, liked songs, and play history are stored in your browser's localStorage only. Nothing is ever sent to a server.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What are the apps?</summary>
+        <p>cobalt includes a set of built-in utility apps: a calculator, notepad, timer, color picker, whiteboard, and password generator. They all run locally in your browser with no external dependencies.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is cobalt open source?</summary>
+        <p>Yes. The full source code is available on <a href="https://github.com/luciferindev/cobalt" target="_blank" rel="noopener">GitHub</a>. Contributions and feedback are welcome.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I customize the look?</summary>
+        <p>Head to the settings tab. You can change the accent color, set a wallpaper, adjust background blur and dim, toggle the snow effect, and choose whether games open in about:blank tabs or regular tabs.</p>
+      </details>
+
     </div>
   </div>
 
