@@ -1,0 +1,7 @@
+name = "cobalt-music"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# Optional: set a custom Piped instance
+# [vars]
+# PIPED_INSTANCE = "https://pipedapi.kavin.rocks"
