@@ -27,10 +27,11 @@
   style.textContent = `
     #cobalt-loader {
       position: fixed; inset: 0; z-index: 99999;
-      background: #000;
+      background: #0b0b0b;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
       font-family: ui-monospace, "JetBrains Mono", "Courier New", monospace;
+      color: #d6d6d6;
       transition: opacity .4s ease;
     }
     #cobalt-loader.done { opacity: 0; pointer-events: none; }
@@ -44,6 +45,7 @@
       height: auto;
       animation: ld-rotate 3s ease-in-out infinite;
       transform-style: preserve-3d;
+      filter: drop-shadow(0 0 12px rgba(122, 162, 247, 0.3));
     }
     @keyframes ld-rotate {
       0%   { transform: rotateY(0deg); }
@@ -58,20 +60,23 @@
       position: relative;
     }
     .ld-bar-track {
-      height: 22px;
-      border: 1px solid #3b82f6;
-      background: transparent;
+      height: 18px;
+      border: 1px solid #262626;
+      background: rgba(122, 162, 247, 0.06);
+      border-radius: 2px;
     }
     .ld-bar-fill {
       height: 100%;
       width: 0%;
-      background: #3b82f6;
+      background: linear-gradient(90deg, #7aa2f7, #9ece6a);
+      border-radius: 1px;
       transition: width .15s linear;
+      box-shadow: 0 0 8px rgba(122, 162, 247, 0.35);
     }
     .ld-pct {
       position: absolute;
       top: -22px; right: 0;
-      color: #3b82f6;
+      color: #777;
       font-size: 13px;
     }
     .ld-skip {
@@ -79,12 +84,13 @@
       background: none; border: none;
       color: #555; font-family: inherit;
       font-size: 13px; cursor: pointer;
+      letter-spacing: 0.5px;
       transition: color .2s;
     }
-    .ld-skip:hover { color: #888; }
+    .ld-skip:hover { color: #7aa2f7; }
     .ld-asset {
       margin-top: 14px;
-      color: #3b82f6;
+      color: #777;
       font-size: 12px;
       max-width: 80vw;
       overflow: hidden;
