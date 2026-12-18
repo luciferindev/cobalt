@@ -598,7 +598,7 @@ function initMusic() {
   sec.innerHTML = `
     <p class="prompt"><span class="host">cobalt</span> :: <span class="path">~/music</span> &raquo; play</p>
     <div class="section-head">
-      <div class="section-label">Music Player</div>
+      <div class="section-label">Cobaltify</div>
     </div>
     <div class="music-home"></div>
   `;
