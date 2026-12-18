@@ -13,7 +13,7 @@ const ANNOUNCE_AUTHORS = {
 
 const ANNOUNCEMENTS = [
   // newest first
-  // { id: 1, author: 'loai', date: '2026-12-17', text: 'Welcome to cobalt! More games coming soon.' },
+  { id: 1, author: 'loai', date: '2026-12-17', text: 'Welcome to cobalt! blah blah blah.' },
 ];
 
 (function cobaltAnnouncements() {
