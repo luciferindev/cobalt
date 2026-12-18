@@ -16,7 +16,7 @@ const ANNOUNCEMENTS = [
     id: 1,
     author: 'loai',
     date: '2026-12-17',
-    text: 'Welcome to cobalt! A terminal-inspired entertainment hub featuring 400+ games, integrated music streaming, a browser, and more. No ads, no tracking, no accounts required. Cobalt is actively being developed, so expect frequent updates, new additions, and the occasional broken game. Enjoy your stay.'
+    text: 'Welcome to cobalt! A terminal-inspired entertainment hub featuring 400+ games, a browser, and more. No ads, no tracking, no accounts required. Cobalt is actively being developed, so expect frequent updates, new additions, and the occasional broken game. Enjoy your stay.'
   },
 ];
 
